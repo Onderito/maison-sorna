@@ -50,7 +50,7 @@ export default function RessentirPage() {
           id="a-l-origine-de-la-maison"
           imageSrc="/ressentir/introductions/origine-maison.png"
           title={["À l’origine de", "la Maison"]}
-          subtitle="Deux parcours. L’un est venu par le goût du vin, l’autre par le travail de la vigne."
+          subtitle={<>Deux parcours. L’un est venu par le goût du vin,<br className="hidden md:inline" /> l’autre par le travail de la vigne.</>}
           multiline
         />
         <FoundersSection />
