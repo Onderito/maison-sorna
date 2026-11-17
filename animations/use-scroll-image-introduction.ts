@@ -38,7 +38,9 @@ export function useScrollImageIntroduction(scrub = 0.4, opening: IntroductionOpe
       shortViewport: "(max-height: 650px)",
     }, (context) => {
       // Reading takes priority over pinning on short screens or enlarged text.
-      if (context.conditions?.reducedMotion || context.conditions?.shortViewport || title.scrollHeight + 96 > viewport.clientHeight) {
+      // The split title layer fills the viewport, so measure its heading instead.
+      const contentHeight = section.dataset.layout === "split" && context.conditions?.desktop ? heading.offsetHeight : title.scrollHeight;
+      if (context.conditions?.reducedMotion || context.conditions?.shortViewport || contentHeight + 96 > viewport.clientHeight) {
         section.dataset.static = "true";
         return () => { delete section.dataset.static; };
       }

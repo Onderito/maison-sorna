@@ -76,12 +76,19 @@
   }
   /* Once the photograph is full bleed, the description settles in its dark,
      empty lower-left area, in the editorial voice of the Ressentir chapters. */
-  .introduction[data-layout="split"]:not([data-static="true"]) .introductionTitle { position: static; }
-  .introduction[data-layout="split"]:not([data-static="true"]) .introductionTitle h2 { position: relative; z-index: 1; }
+  /* The title layer covers the whole viewport, so the description keeps the
+     same anchor even while GSAP transforms the layer during the handoff. */
+  .introduction[data-layout="split"]:not([data-static="true"]) .introductionTitle {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    max-width: none;
+    padding: 0 44px;
+  }
   .introduction[data-layout="split"]:not([data-static="true"]) [data-introduction-copy] {
     --copy-indent: 24%;
     position: absolute;
-    z-index: 1;
     bottom: clamp(48px, 10svh, 112px);
     left: 44px;
     width: min(42vw, 720px);
