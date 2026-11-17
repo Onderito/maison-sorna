@@ -64,6 +64,38 @@
 
 @media (min-width: 768px) {
   .introductionViewport { padding: 0 44px; }
+
+  /* Split heading: LE ▢ GESTE centred as one group; the gap (sized in JS)
+     leaves room for the opening photograph, which then pushes the words out. */
+  .introduction[data-layout="split"]:not([data-static="true"]) [data-introduction-heading-mask] { overflow: visible; }
+  .introduction[data-layout="split"]:not([data-static="true"]) [data-introduction-heading] {
+    display: flex;
+    justify-content: center;
+    column-gap: var(--split-opening, 0px);
+    color: var(--text-on-light);
+  }
+  /* Once the photograph is full bleed, the description settles in its dark,
+     empty lower-left area, in the editorial voice of the Ressentir chapters. */
+  .introduction[data-layout="split"]:not([data-static="true"]) .introductionTitle { position: static; }
+  .introduction[data-layout="split"]:not([data-static="true"]) .introductionTitle h2 { position: relative; z-index: 1; }
+  .introduction[data-layout="split"]:not([data-static="true"]) [data-introduction-copy] {
+    --copy-indent: 24%;
+    position: absolute;
+    z-index: 1;
+    bottom: clamp(48px, 10svh, 112px);
+    left: 44px;
+    width: min(42vw, 720px);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-cormorant-garamond), Georgia, serif;
+    font-size: calc(var(--space-unit) * 4);
+    line-height: 1.15;
+    text-align: left;
+    text-indent: var(--copy-indent);
+    text-transform: uppercase;
+    text-wrap: pretty;
+  }
 }
 
 /* Static layout also serves no-JavaScript and reduced-motion visitors. */

@@ -45,6 +45,14 @@ export function useScrollImageIntroduction(scrub = 0.4, opening: IntroductionOpe
 
       const firstPanel = section.parentElement?.querySelector<HTMLElement>("[data-process-panel]");
       const image = photograph.querySelector<HTMLElement>("[data-introduction-image]");
+      const cleanups: (() => void)[] = [];
+      const splitWords = context.conditions?.desktop && section.dataset.layout === "split"
+        ? (() => {
+          const start = heading.querySelector<HTMLElement>('[data-introduction-word="start"]');
+          const end = heading.querySelector<HTMLElement>('[data-introduction-word="end"]');
+          return start && end ? { start, end } : null;
+        })()
+        : null;
 
       ScrollTrigger.create({
         id: `${section.id}-pin`,
@@ -63,7 +71,8 @@ export function useScrollImageIntroduction(scrub = 0.4, opening: IntroductionOpe
         scrollTrigger: {
           id: `${section.id}-scene`,
           trigger: section,
-          start: "top 40%",
+          // Split heading waits until the LE ▢ GESTE line is centred on screen.
+          start: splitWords ? "top top" : "top 40%",
           endTrigger: firstPanel ?? section,
           end: firstPanel ? "top top" : "bottom bottom",
           scrub,
@@ -75,7 +84,10 @@ export function useScrollImageIntroduction(scrub = 0.4, opening: IntroductionOpe
         scene.fromTo(photograph, { scale: openingScale[opening].mobile },
           { scale: 1, duration: 0.69 }, 0);
       } else {
-        scene.fromTo(photograph, { scale: openingScale[opening].desktop }, { scale: 1, duration: 0.69 }, 0);
+        // In the split heading the photograph opens off-centre so LE ▢ GESTE
+        // reads as one centred group, then drifts back to centre as it grows.
+        const groupOffset = () => splitWords ? (splitWords.start.offsetWidth - splitWords.end.offsetWidth) / 2 : 0;
+        scene.fromTo(photograph, { scale: openingScale[opening].desktop, x: groupOffset }, { scale: 1, x: 0, duration: 0.69 }, 0);
         if (image) {
           // Overscan keeps both edges covered throughout this small internal drift.
           scene.fromTo(image, { scale: 1.06, yPercent: 1 },
@@ -87,15 +99,57 @@ export function useScrollImageIntroduction(scrub = 0.4, opening: IntroductionOpe
         .addLabel("titre", 0.5)
         .addLabel("lecture", 1)
         .addLabel("relais", 1.5)
-        .fromTo(shade, { opacity: 0 }, { opacity: 0.25, duration: 0.35 }, 0.32)
-        .fromTo(heading, { yPercent: 125 },
-          { yPercent: 0, duration: 0.45, ease: "power3.out" }, "titre")
+        .fromTo(shade, { opacity: 0 }, { opacity: 0.25, duration: 0.35 }, 0.32);
+
+      if (splitWords) {
+        // Words sit a small gap either side of the opening photograph, then
+        // ride its edges out of frame as it grows to full bleed.
+        const { start, end } = splitWords;
+        const openingRatio = openingScale[opening].desktop;
+        const growth = { scale: openingRatio };
+        let offset = 0;
+        let startInner = 0;
+        let endInner = 0;
+        const measure = () => {
+          const origin = viewport.getBoundingClientRect().left;
+          offset = (start.offsetWidth - end.offsetWidth) / 2;
+          startInner = start.getBoundingClientRect().right - origin - Number(gsap.getProperty(start, "x"));
+          endInner = end.getBoundingClientRect().left - origin - Number(gsap.getProperty(end, "x"));
+        };
+        const gap = () => Math.max(24, viewport.clientWidth * 0.02);
+        const push = () => {
+          const width = viewport.clientWidth;
+          const centre = width / 2 + offset * (1 - growth.scale) / (1 - openingRatio);
+          const reach = width * growth.scale / 2 + gap();
+          gsap.set(start, { x: Math.min(0, centre - reach - startInner) });
+          gsap.set(end, { x: Math.max(0, centre + reach - endInner) });
+        };
+        const refresh = () => {
+          heading.style.setProperty("--split-opening", `${viewport.clientWidth * openingRatio + gap() * 2}px`);
+          measure();
+          push();
+        };
+        refresh();
+        ScrollTrigger.addEventListener("refresh", refresh);
+        scene.fromTo(growth, { scale: growth.scale }, { scale: 1, duration: 0.69, onUpdate: push }, 0);
+        cleanups.push(() => {
+          ScrollTrigger.removeEventListener("refresh", refresh);
+          heading.style.removeProperty("--split-opening");
+        });
+      } else {
+        scene.fromTo(heading, { yPercent: 125 },
+          { yPercent: 0, duration: 0.45, ease: "power3.out" }, "titre");
+      }
+
+      scene
         .fromTo(copy, { opacity: 0, y: 16 },
           { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0.66)
         // No text movement during the reading hold. The next opaque panel
         // naturally rises over this pinned photograph before the text leaves.
         .to(title, { opacity: 0, y: -20, duration: 0.3, ease: "power2.out" }, "relais")
           .to(shade, { opacity: 0.35, duration: 0.8 }, "relais");
+
+      return () => cleanups.forEach((cleanup) => cleanup());
     }, section);
 
     let active = true;
