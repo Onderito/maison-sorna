@@ -124,9 +124,9 @@ export default function RegardSections() {
         </> : <>
           <ChapterPhoto src={section.images.main} className={chapterStyles.mainPhoto} sizes="(max-width: 1199px) 100vw, 65vw" />
           <div className={chapterStyles.letterIntroduction} data-origin-copy><p>{section.introduction}</p></div>
-          <ChapterPhoto src={section.images.inset} className={chapterStyles.insetPhoto} sizes="(max-width: 767px) 50vw, (max-width: 1199px) 42vw, 25vw" />
-          <ChapterPhoto src={section.images.detail} alt={section.alts?.detail} className={chapterStyles.detailPhoto} sizes="(max-width: 767px) 42vw, 33vw" />
-          <div className={`${chapterStyles.letterDescription} ${styles.notes}`}>
+          <ChapterPhoto src={section.images.inset} className={`${chapterStyles.insetPhoto} ${styles.teaInset}`} sizes="(max-width: 767px) 50vw, (max-width: 1199px) 42vw, 25vw" />
+          <ChapterPhoto src={section.images.detail} alt={section.alts?.detail} className={`${chapterStyles.detailPhoto} ${styles.teaDetail}`} sizes="(max-width: 767px) 42vw, 33vw" />
+          <div className={`${chapterStyles.letterDescription} ${styles.notes} ${styles.teaNotes}`}>
             <div data-origin-copy>
               <h3>{section.leftTitle}</h3>
               <p>{section.leftText}</p>
