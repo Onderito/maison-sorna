@@ -9,6 +9,7 @@ type RegardSection = {
   title: string;
   introduction: string;
   images: { main: string; inset: string; detail: string };
+  alts?: { inset?: string; detail?: string };
   leftTitle: string;
   leftText: ReactNode;
   rightTitle: string;
@@ -21,7 +22,8 @@ const sections: RegardSection[] = [
     id: "le-the",
     title: "Le thé",
     introduction: "Ce regard s’est d’abord posé sur les monts Wuyi, au nord du Fujian, en Chine. Comme à Sancerre, la roche, l’altitude et l’exposition y façonnent la feuille, d’une parcelle à l’autre.",
-    images: { main: "/figma/infuser/hero-wuyi.png", inset: "/figma/ressentir/regard/le-the.png", detail: "/figma/infuser/process/recolte.png" },
+    images: { main: "/figma/infuser/hero-wuyi.png", inset: "/figma/ressentir/regard/le-the.png", detail: "/figma/ressentir/regard/le-the-oolong-bambou.webp" },
+    alts: { detail: "Feuilles d’oolong roulées et séchées sur un plateau traditionnel en bambou tressé" },
     leftTitle: "Le charme de la roche",
     leftText: <>Sur les oolongs de roche, le massif laisse une signature que l’on appelle là-bas <strong>yan yun</strong> : une minéralité qui persiste longtemps en bouche. Chaque falaise, chaque vallée imprime la sienne.</>,
     rightTitle: "Rien que la feuille",
@@ -31,7 +33,8 @@ const sections: RegardSection[] = [
     id: "le-soin",
     title: "Le soin",
     introduction: "Du thé au soin, la démarche ne change pas, connaître chaque matière, et ne l’employer que pour ce qu’elle apporte.",
-    images: { main: "/figma/ressentir/regard/le-soin-creme.webp", inset: "/figma/appliquer/hero-soin.png", detail: "/figma/ressentir/regard/bakuchi.jpg" },
+    images: { main: "/figma/ressentir/regard/le-soin-creme.webp", inset: "/figma/ressentir/regard/le-soin-epaule.webp", detail: "/figma/ressentir/regard/bakuchi.jpg" },
+    alts: { inset: "Main posée délicatement sur l’épaule d’une femme, près du cou et de la clavicule, dans une lumière dorée" },
     leftTitle: "Anhydre",
     leftText: <><strong>Sans eau</strong>, les formules n’ont pas besoin de conservateur. Elles sont aussi <strong>sans parfum.</strong></>,
     ingredient: { title: "Le bakuchiol", text: <>Dans nos soins, le thé rencontre la vigne et le <strong>bakuchiol</strong>, un actif issu des graines du bakuchi (<em>Psoralea corylifolia</em>).</> },
@@ -112,7 +115,7 @@ export default function RegardSections() {
             <h3>{section.rightTitle}</h3>
             <p>{section.rightText}</p>
           </div>
-          <ChapterPhoto src={section.images.inset} className={styles.careApplication} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 75vw, 50vw" />
+          <ChapterPhoto src={section.images.inset} alt={section.alts?.inset} className={styles.careApplication} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 75vw, 50vw" />
           {section.ingredient && <div className={`${chapterStyles.letterDescription} ${styles.notes} ${styles.careIngredient}`} data-origin-copy>
             <h3>{section.ingredient.title}</h3>
             <p>{section.ingredient.text}</p>
@@ -122,7 +125,7 @@ export default function RegardSections() {
           <ChapterPhoto src={section.images.main} className={chapterStyles.mainPhoto} sizes="(max-width: 1199px) 100vw, 65vw" />
           <div className={chapterStyles.letterIntroduction} data-origin-copy><p>{section.introduction}</p></div>
           <ChapterPhoto src={section.images.inset} className={chapterStyles.insetPhoto} sizes="(max-width: 767px) 50vw, (max-width: 1199px) 42vw, 25vw" />
-          <ChapterPhoto src={section.images.detail} className={chapterStyles.detailPhoto} sizes="(max-width: 767px) 42vw, 33vw" />
+          <ChapterPhoto src={section.images.detail} alt={section.alts?.detail} className={chapterStyles.detailPhoto} sizes="(max-width: 767px) 42vw, 33vw" />
           <div className={`${chapterStyles.letterDescription} ${styles.notes}`}>
             <div data-origin-copy>
               <h3>{section.leftTitle}</h3>
