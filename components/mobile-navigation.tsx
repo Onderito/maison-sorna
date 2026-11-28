@@ -134,21 +134,23 @@ export default function MobileNavigation({ pathname, items }: MobileNavigationPr
         <nav aria-label="Navigation mobile" className={styles.mobileNavigation}>
           {items.map((item) => {
             const links = getNavigationSubmenuLinks(item.href);
+            const groupOnly = links && item.href !== "/recevoir";
             return (
             <div key={item.href} className={item.href === "/recevoir" ? styles.mobileProfessional : undefined}>
               <div className={styles.mobileGroupTrigger}>
-                <Link href={item.href} className={styles.mobileLink} aria-current={pathname === item.href ? "page" : undefined} onClick={closeForNavigation}>
+                {!groupOnly && <Link href={item.href} className={styles.mobileLink} aria-current={pathname === item.href ? "page" : undefined} onClick={closeForNavigation}>
                   {item.label}
-                </Link>
+                </Link>}
                 {links && (
                   <button
                     type="button"
-                    className={styles.mobileSubmenuToggle}
+                    className={groupOnly ? `${styles.mobileLink} ${styles.mobileGroupButton}` : styles.mobileSubmenuToggle}
                     aria-label={`Sous-catégories ${item.label}`}
                     aria-expanded={expandedGroup === item.href}
                     aria-controls={`mobile-submenu-${item.href.slice(1)}`}
                     onClick={() => setExpandedGroup((current) => current === item.href ? null : item.href)}
                   >
+                    {groupOnly && item.label}
                     <svg width="16" height="10" viewBox="0 0 16 10" fill="none" aria-hidden="true"><path d="m1 1 7 7 7-7" stroke="currentColor" strokeWidth="1.5" /></svg>
                   </button>
                 )}
@@ -156,7 +158,7 @@ export default function MobileNavigation({ pathname, items }: MobileNavigationPr
               {links && (
                 <ul id={`mobile-submenu-${item.href.slice(1)}`} className={styles.mobileSubmenu} hidden={expandedGroup !== item.href}>
                   {links.map((link) => (
-                    <li key={link.href}><Link href={link.href} onClick={closeForNavigation}>{link.label}</Link></li>
+                    <li key={link.href}><Link href={link.href} aria-current={pathname === link.href ? "page" : undefined} onClick={closeForNavigation}>{link.label}</Link></li>
                   ))}
                 </ul>
               )}
@@ -167,7 +169,7 @@ export default function MobileNavigation({ pathname, items }: MobileNavigationPr
         <div className={styles.mobileUtilities}>
           <div className={styles.mobileCommerce}>
             <CustomerAccountLink />
-            <CartButton className={styles.mobileCart} onClick={() => {
+            <CartButton iconOnly className={styles.mobileCart} onClick={() => {
               cartAfterClose.current = true;
               closeForNavigation();
             }} />

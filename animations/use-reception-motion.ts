@@ -111,13 +111,13 @@ export function useReceptionMotion() {
 
       photographs.forEach(viewport => {
         if (!revealed.current.has(viewport)) {
-          const founders = viewport.dataset.receptionPhoto === "founders";
-          gsap.set(viewport, { scale: founders ? 0.68 : 0.92 });
+          const isTeaPhoto = viewport.dataset.receptionPhoto === "tea";
+          gsap.set(viewport, { scale: isTeaPhoto ? 0.68 : 0.92 });
           const entrance = gsap.timeline({
             paused: true,
             onStart: () => { revealed.current.add(viewport); },
           }).to(viewport, {
-            scale: 1, duration: founders ? 0.9 : 0.6,
+            scale: 1, duration: isTeaPhoto ? 0.9 : 0.6,
             ease: "power2.out", clearProps: "transform",
           });
           observe(viewport, entrance);

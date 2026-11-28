@@ -13,6 +13,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .reveal[data-hero-pending] :is([data-hero-title], [data-hero-copy], [data-hero-monogram]) { visibility: hidden; }
+  .reveal[data-hero-pending] :is([data-hero-title], [data-hero-copy]) { visibility: hidden; }
   .reveal[data-hero-pending] [data-hero-action] { opacity: 0; }
 }

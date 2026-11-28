@@ -10,6 +10,8 @@ const defaultVideoSrc =
 type UniversHeroProps = {
   title?: ReactNode;
   subtitle?: string;
+  imageSrc?: string;
+  secondary?: boolean;
   id?: string;
   /** Replaces the default video with a custom background element. */
   children?: ReactNode;
@@ -22,6 +24,8 @@ type UniversHeroProps = {
 export function UniversHero({
   title = "La maison",
   subtitle,
+  imageSrc,
+  secondary = false,
   id = "la-maison",
   children,
   className = "",
@@ -29,6 +33,7 @@ export function UniversHero({
   videoFadeDuration = 1.2,
   videoSrc = defaultVideoSrc,
 }: UniversHeroProps) {
+  const Heading = secondary ? "h2" : "h1";
   return (
     <section
       id={id}
@@ -39,7 +44,9 @@ export function UniversHero({
         className="absolute inset-0 -z-20 overflow-hidden [&>*]:size-full [&_video]:object-cover"
         aria-hidden="true"
       >
-        {children ?? (
+        {imageSrc ? (
+          <Image src={imageSrc} alt="" fill sizes="100vw" preload={!secondary} className="object-cover brightness-75" />
+        ) : children ?? (
           <SeamlessBackgroundVideo
             fadeDuration={videoFadeDuration}
             src={videoSrc}
@@ -48,30 +55,19 @@ export function UniversHero({
         <span className="image-grain-overlay" aria-hidden="true" />
       </div>
 
-      <SiteNavigation overlay tone="light" />
+      {!secondary && <SiteNavigation overlay tone="light" />}
 
       <HeroTextReveal>
         <div className="absolute inset-0 z-10 flex items-center justify-center px-4 pt-14 text-center md:px-11 md:pt-0">
           <div className="flex w-full max-w-[1640px] flex-col items-center gap-7 md:gap-10">
             <div className="flex w-full flex-col items-center gap-3 md:gap-4">
-              <div data-hero-monogram className="relative h-[clamp(5.75rem,11.9vh,8.375rem)] w-[clamp(4.5rem,6.02vw,6.5rem)] shrink-0 overflow-hidden">
-                <Image
-                  src="/logos/sorna-beige.png"
-                  alt=""
-                  width={330}
-                  height={708}
-                  priority
-                  className="h-full w-full object-contain"
-                />
-              </div>
-
-              <h1
+              <Heading
                 id={`${id}-title`}
                 data-hero-title
-                className="w-full font-display text-[length:var(--hero-title-mobile)] md:text-[clamp(3.5rem,11.57vw,12.5rem)] leading-[0.85] font-normal tracking-[-0.04em] text-balance md:whitespace-nowrap uppercase"
+                className={`w-full font-display ${imageSrc ? "text-[clamp(2rem,9vw,10rem)]" : "text-[length:var(--hero-title-mobile)] md:text-[clamp(3.5rem,11.57vw,12.5rem)]"} leading-[0.85] font-normal tracking-[-0.04em] text-balance uppercase`}
               >
                 {title}
-              </h1>
+              </Heading>
               {subtitle && <p data-hero-copy className="max-w-[36em] px-4 font-sans text-[16px] md:text-[18px] lg:text-[20px] leading-[1.4]">{subtitle}</p>}
             </div>
 

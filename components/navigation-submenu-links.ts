@@ -1,27 +1,26 @@
 export const infuserNavigationLinks = [
-  { label: "Les cinq crus", href: "/infuser#les-cuvees" },
-  { label: "Le geste", href: "/infuser#le-geste" },
-  { label: "Questions fréquentes", href: "/infuser#faq" },
+  { label: "Les cinq crus", href: "/infuser/les-cinq-crus" },
+  { label: "Le geste", href: "/infuser/le-geste" },
 ] as const;
 
 export const ressentirNavigationLinks = [
-  { label: "Nos origines", href: "/ressentir#les-origines" },
-  { label: "Notre regard", href: "/ressentir#le-regard" },
-  { label: "La preuve", href: "/ressentir#la-preuve" },
-  { label: "À l’origine de la Maison", href: "/ressentir#a-l-origine-de-la-maison" },
-  { label: "Ceux qui l’accompagnent", href: "/ressentir#ceux-qui-l-accompagnent" },
+  { label: "Nos origines", href: "/ressentir/nos-origines" },
+  { label: "Notre regard", href: "/ressentir/notre-regard" },
+  { label: "La preuve", href: "/ressentir/la-preuve" },
+  { label: "À l’origine de la Maison", href: "/ressentir/a-l-origine-de-la-maison" },
+  { label: "Ceux qui l’accompagnent", href: "/ressentir/ceux-qui-l-accompagnent" },
 ] as const;
 
+export const editorialPagePaths = ["/", ...infuserNavigationLinks.map(link => link.href), "/appliquer",
+  ...ressentirNavigationLinks.map(link => link.href), "/recevoir"];
+
 export const recevoirNavigationLinks = [
-  { label: "Pourquoi SÖRNA", href: "/recevoir#pourquoi-sorna" },
-  { label: "L’art de l’accord", href: "/recevoir#l-art-de-l-accord" },
-  { label: "Du matin au soir", href: "/recevoir#du-matin-au-soir" },
   { label: "Goûtons ensemble", href: "/recevoir#degustation" },
   { label: "Faisons connaissance", href: "/recevoir#demande" },
 ] as const;
 
 export const footerNavigationGroups = [
-  { title: "Infuser", links: infuserNavigationLinks },
+  { title: "Infuser", links: [...infuserNavigationLinks, { label: "Questions fréquentes", href: "/#faq" }] },
   { title: "Appliquer", links: [
     { label: "Le second versant", href: "/appliquer#le-second-versant" },
   ] },

@@ -29,12 +29,14 @@ it("inclut toutes les pages publiques et pagine les produits Shopify", async () 
   } } });
   const entries = await sitemap();
   expect(entries.map((entry) => entry.url)).toEqual([
-    "https://example.com/", "https://example.com/infuser", "https://example.com/appliquer",
-    "https://example.com/ressentir", "https://example.com/recevoir",
+    "https://example.com/", "https://example.com/infuser/les-cinq-crus", "https://example.com/infuser/le-geste", "https://example.com/appliquer",
+    "https://example.com/ressentir/nos-origines", "https://example.com/ressentir/notre-regard",
+    "https://example.com/ressentir/la-preuve", "https://example.com/ressentir/a-l-origine-de-la-maison",
+    "https://example.com/ressentir/ceux-qui-l-accompagnent", "https://example.com/recevoir",
     "https://example.com/produits/the-blanc", "https://example.com/produits/the-noir",
   ]);
   expect(fetchCatalog.mock.calls[1][1]).toEqual({ after: "next" });
-  expect(entries[5].lastModified).toBe("2026-01-01T00:00:00Z");
+  expect(entries.at(-2)?.lastModified).toBe("2026-01-01T00:00:00Z");
   expect(robots().sitemap).toBe("https://example.com/sitemap.xml");
 });
 

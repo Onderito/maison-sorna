@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Fragment, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import styles from "./origin-chapters.module.css";
 import OriginChapterReveal from "./origin-chapter-reveal";
 
@@ -7,7 +7,6 @@ type PhotoSlot = "panoramique" | "gauche" | "droite";
 
 type Chapter = {
   id: string;
-  title: string;
   label: string;
   introduction: ReactNode[];
   description: ReactNode[];
@@ -17,24 +16,21 @@ type Chapter = {
 const chapters: Chapter[] = [
   {
     id: "sancerre",
-    title: "Sancerre",
     label: "S pour Sancerre",
     introduction: [<>Le S, c’est <strong>Sancerre</strong>.</>, <>Le vignoble où le fondateur a grandi, et la terre où <strong>SÖRNA</strong> garde ses racines.</>],
     description: [<>Sur ces coteaux, entre terres blanches, caillottes et silex, on apprend tôt qu’un même sauvignon ne donne jamais deux fois le même vin.</>, <>La parcelle, le sol et l’année décident.</>, <>C’est ce regard, tourné vers le lieu avant le produit, que <strong>SÖRNA</strong> porte sur chaque thé et chaque soin.</>],
   },
   {
     id: "ile",
-    title: "L’Île",
     label: "Ö pour l’île",
     introduction: [<>Le Ö, c’est <strong>l’île</strong>.</>, <>En suédois, cette seule lettre suffit à la nommer.</>],
     description: [<>Sur une île, on vit avec l’essentiel.</>, <><strong>SÖRNA</strong> en a fait une exigence, ne garder que ce qui sert, et laisser à chaque chose sa juste place.</>, <>Cette sobriété ne retire rien, elle donne plus de poids à ce qui reste.</>],
   },
   {
     id: "orna",
-    title: "Orna",
     label: "ORNA pour orner",
     introduction: [<>ORNA vient du latin <em>ornare</em>, orner.</>, <>Le mot s’ouvre sur le même <strong>Ö</strong>, celui de l’île.</>],
-    description: [<>Orner, d’ordinaire, c’est ajouter.</>, <><strong>SÖRNA</strong> l’entend autrement : révéler ce qui est déjà là, sans le masquer.</>, <>Pour un thé, ne rien ajouter à la feuille.</>, <>Pour un soin, ne rien parfumer, pour ne rien cacher.</>],
+    description: [<>Orner, d’ordinaire, c’est ajouter.</>, <><strong>SÖRNA</strong> l’entend autrement, révéler ce qui est déjà là, sans le masquer.</>, <>Pour un thé, ne rien ajouter à la feuille.</>, <>Pour un soin, ne rien parfumer, pour ne rien cacher.</>],
     photos: {
       panoramique: { src: "/figma/ressentir/histoire/orna-paysage-mineral.webp", alt: "Collines calcaires et végétation sèche dans une brume légère, au soleil rasant" },
       gauche: { src: "/figma/ressentir/histoire/orna-pierre-porte.webp", alt: "Mur de pierre calcaire patinée et porte en bois sombre dans une lumière rasante" },
@@ -49,14 +45,10 @@ function chapterPhoto(chapter: Chapter, slot: PhotoSlot) {
   return chapter.photos?.[slot] ?? { src: `${photoRoot}/${chapter.id}-photo-${slot}.png`, alt: "" };
 }
 
-function SentenceParagraph({ sentences }: { sentences: ReactNode[] }) {
-  return (
-    <p>
-      {sentences.map((sentence, index) => (
-        <Fragment key={index}>{sentence}{index < sentences.length - 1 ? " " : ""}</Fragment>
-      ))}
-    </p>
-  );
+function SentenceParagraphs({ sentences }: { sentences: ReactNode[] }) {
+  return sentences.map((sentence, index) => (
+    <p key={index} className={styles.originParagraph}>{sentence}</p>
+  ));
 }
 
 function LetterChapter({ chapter }: { chapter: Chapter }) {
@@ -75,18 +67,9 @@ function LetterChapter({ chapter }: { chapter: Chapter }) {
     >
       <header className={styles.letterHeader} data-origin-header>
         <span className={styles.letter} aria-hidden="true" data-origin-heading-detail>{letter}</span>
-        <div className={styles.letterHeading}>
-          <p className={styles.letterLabel} data-origin-heading-detail>{chapter.label}</p>
-          <h2 id={`${chapter.id}-title`} className={styles.letterTitle} aria-label={chapter.title}>
-            <span className={styles.titleLetters} aria-hidden="true">
-              {Array.from(chapter.title).map((character, index) => (
-                <span className={styles.characterMask} key={`${character}-${index}`}>
-                  <span className={styles.character} data-origin-character>{character}</span>
-                </span>
-              ))}
-            </span>
-          </h2>
-        </div>
+        <h2 id={`${chapter.id}-title`} className={styles.letterLabel} data-origin-heading-detail>
+          {chapter.label}
+        </h2>
       </header>
       <div className={styles.mainPhoto} data-origin-photo>
         <div className={styles.photoReveal} data-origin-photo-reveal>
@@ -101,7 +84,7 @@ function LetterChapter({ chapter }: { chapter: Chapter }) {
           </div>
         </div>
       </div>
-      <div className={styles.letterIntroduction} data-origin-copy><SentenceParagraph sentences={chapter.introduction} /></div>
+      <div className={styles.letterIntroduction} data-origin-copy><SentenceParagraphs sentences={chapter.introduction} /></div>
       <div className={styles.insetPhoto} data-origin-photo>
         <div className={styles.photoReveal} data-origin-photo-reveal>
           <div className={`${styles.photoContent} image-grain`} data-origin-photo-content>
@@ -122,7 +105,7 @@ function LetterChapter({ chapter }: { chapter: Chapter }) {
           </div>
         </div>
       </div>
-      <div className={styles.letterDescription} data-origin-copy><SentenceParagraph sentences={chapter.description} /></div>
+      <div className={styles.letterDescription} data-origin-copy><SentenceParagraphs sentences={chapter.description} /></div>
     </OriginChapterReveal>
   );
 }

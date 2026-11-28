@@ -8,9 +8,6 @@
 }
 
 .header[data-light="true"], .header[data-surface="true"] { color: var(--text-on-dark); }
-.header[data-hidden="true"] {
-  pointer-events: none;
-}
 
 .surface {
   position: absolute;
@@ -75,6 +72,7 @@
   min-height: 44px;
   cursor: pointer;
 }
+.groupButton { display: inline-flex; align-items: center; gap: 9px; padding-right: 9px; cursor: pointer; }
 .submenuPanel {
   position: absolute;
   top: 100%;
@@ -90,19 +88,13 @@
   margin: 0;
   padding: 12px;
   list-style: none;
-  background: transparent;
-  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-}
-.header[data-surface="true"] .submenuList {
   background: var(--nav-background);
-  border-color: color-mix(in srgb, currentColor 22%, transparent);
+  color: var(--text-on-dark);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
   box-shadow: 0 8px 24px rgb(0 0 0 / 8%);
 }
 .submenuList li + li {
   border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-}
-.header[data-surface="true"] .submenuList li + li {
-  border-top-color: color-mix(in srgb, currentColor 22%, transparent);
 }
 .submenuLink {
   display: flex;
@@ -115,7 +107,7 @@
   text-underline-offset: 5px;
 }
 .submenuLink:focus-visible { text-decoration-line: underline; }
-.header[data-surface="true"] .submenuLink:is(:hover, :focus-visible) { background: color-mix(in srgb, currentColor 10%, transparent); }
+.submenuLink:is(:hover, :focus-visible) { background: color-mix(in srgb, currentColor 10%, transparent); }
 .mobileSubmenu { list-style: none; margin: 0 0 16px; padding: 0 0 0 16px; border-left: 1px solid color-mix(in srgb, currentColor 22%, transparent); }
 .mobileSubmenu a { display: flex; align-items: center; min-height: 44px; font-family: var(--font-manrope), Arial, sans-serif; font-size: 16px; }
 .actions { display: none; align-items: center; gap: 0; flex-shrink: 0; }
@@ -185,10 +177,11 @@
   font-size: 48px;
   text-transform: uppercase;
 }
+.mobileGroupButton { width: 100%; justify-content: space-between; cursor: pointer; }
 .mobileLink[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
 .mobileUtilities { display: flex; flex: none; flex-direction: column; gap: 16px; border-top: 1px solid color-mix(in srgb, currentColor 22%, transparent); padding-top: 24px; }
 .mobileCommerce { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.mobileCart { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-family: var(--font-manrope), Arial, sans-serif; font-size: 12px; text-transform: uppercase; }
+.mobileCart { display: inline-flex; min-width: 44px; justify-content: center; align-items: center; gap: 8px; min-height: 44px; font-family: var(--font-manrope), Arial, sans-serif; font-size: 12px; text-transform: uppercase; }
 .cart, .mobileCart {
   font-size: 12px;
   line-height: 16px;
@@ -237,13 +230,7 @@
   .navLink, .mobileSubmenuToggle svg { transition: none; }
 }
 
-/* One compact cart access takes over when the main navigation leaves. */
-.floatingCart { position: fixed; z-index: 101; top: 20px; right: max(20px, calc((100vw - 1601px) / 2)); display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 44px; padding: 10px 18px; border: 1px solid rgb(64 32 12 / 24%); background: var(--background); color: var(--text-on-light); font-family: var(--font-manrope), sans-serif; font-size: 14px; font-variant-numeric: tabular-nums; cursor: pointer; opacity: 0; visibility: hidden; transform: translateY(-6px); transition: opacity 150ms ease, transform 200ms cubic-bezier(0.23, 1, 0.32, 1), visibility 0s 150ms; }
-.floatingVisible { opacity: 1; visibility: visible; transform: translateY(0); transition-delay: 150ms, 150ms, 0s; }
-.floatingCart:focus-visible { outline: 2px solid var(--button); outline-offset: 3px; }
 .cart { cursor: pointer; font-variant-numeric: tabular-nums; gap: 4px; }
-@media (max-width: 767px) { .floatingCart { display: none; } }
-@media (prefers-reduced-motion: reduce) { .floatingCart { transform: none; transition: opacity 150ms ease, visibility 0s 150ms; } .floatingVisible { transition-delay: 0s; } }
 
 .recevoirLink { display: inline-flex; align-items: center; min-height: 44px; font-family: var(--font-manrope), Arial, sans-serif; font-size: 18px; text-transform: uppercase; }
 

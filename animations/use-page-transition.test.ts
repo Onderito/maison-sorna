@@ -13,7 +13,7 @@ const harness = vi.hoisted(() => ({
 vi.mock("react", () => ({ useRef: vi.fn() }));
 vi.mock("next/navigation", () => ({
   useRouter: () => harness.router,
-  usePathname: () => "/infuser",
+  usePathname: () => "/infuser/les-cinq-crus",
 }));
 vi.mock("lenis/react", () => ({ useLenis: () => harness.hasLenis ? harness.lenis : null }));
 vi.mock("gsap/CustomEase", () => ({ CustomEase: { create: () => "editorial-ease" } }));
@@ -66,7 +66,7 @@ function useMountTransition(path: string) {
 }
 
 describe("return to the current page’s beginning", () => {
-  it.each(["/", "/infuser", "/appliquer", "/ressentir", "/recevoir", "/panier"])("returns to the top of %s without replaying a page transition", path => {
+  it.each(["/", "/infuser/les-cinq-crus", "/appliquer", "/ressentir/nos-origines", "/recevoir", "/panier"])("returns to the top of %s without replaying a page transition", path => {
     const transition = useMountTransition(path);
     expect(transition.navigate(path)).toBe(true);
     expect(harness.lenis.scrollTo).toHaveBeenCalledWith(0, { immediate: true, force: true });
@@ -76,9 +76,9 @@ describe("return to the current page’s beginning", () => {
   });
 
   it("clears an existing section hash so reload also opens the page at the top", () => {
-    const transition = useMountTransition("/infuser#faq");
-    expect(transition.navigate("/infuser")).toBe(true);
-    expect(harness.router.replace).toHaveBeenCalledWith("/infuser", { scroll: false });
+    const transition = useMountTransition("/infuser/les-cinq-crus#collection-sourcil-dor");
+    expect(transition.navigate("/infuser/les-cinq-crus")).toBe(true);
+    expect(harness.router.replace).toHaveBeenCalledWith("/infuser/les-cinq-crus", { scroll: false });
     expect(harness.lenis.scrollTo).toHaveBeenCalledOnce();
   });
 
@@ -91,29 +91,29 @@ describe("return to the current page’s beginning", () => {
 
   it("uses native scrolling when Lenis is unavailable", () => {
     harness.hasLenis = false;
-    const transition = useMountTransition("/infuser");
-    expect(transition.navigate("/infuser")).toBe(true);
+    const transition = useMountTransition("/infuser/les-cinq-crus");
+    expect(transition.navigate("/infuser/les-cinq-crus")).toBe(true);
     expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: "instant" });
   });
 });
 
 describe("other navigation stays intact", () => {
-  it.each(["/infuser#les-cuvees", "/infuser#faq", "/infuser?format=sachet", "https://other.example/infuser"])("leaves %s to its usual navigation", href => {
-    const transition = useMountTransition("/infuser");
+  it.each(["/infuser/les-cinq-crus#les-cuvees", "/infuser/les-cinq-crus#collection-sourcil-dor", "/infuser/les-cinq-crus?format=sachet", "https://other.example/infuser/les-cinq-crus"])("leaves %s to its usual navigation", href => {
+    const transition = useMountTransition("/infuser/les-cinq-crus");
     expect(transition.navigate(href)).toBe(false);
     expect(harness.lenis.scrollTo).not.toHaveBeenCalled();
   });
 
   it("does not intercept removal of a query parameter", () => {
-    const transition = useMountTransition("/infuser?format=sachet");
-    expect(transition.navigate("/infuser")).toBe(false);
+    const transition = useMountTransition("/infuser/les-cinq-crus?format=sachet");
+    expect(transition.navigate("/infuser/les-cinq-crus")).toBe(false);
     expect(harness.lenis.scrollTo).not.toHaveBeenCalled();
   });
 
   it("retains the curtain for a different editorial page", () => {
-    const transition = useMountTransition("/infuser");
-    expect(transition.navigate("/ressentir")).toBe(true);
-    expect(harness.router.prefetch).toHaveBeenCalledWith("/ressentir");
+    const transition = useMountTransition("/infuser/les-cinq-crus");
+    expect(transition.navigate("/ressentir/nos-origines")).toBe(true);
+    expect(harness.router.prefetch).toHaveBeenCalledWith("/ressentir/nos-origines");
     expect(gsap.to).toHaveBeenCalledOnce();
     expect(harness.router.push).not.toHaveBeenCalled();
   });
@@ -121,15 +121,15 @@ describe("other navigation stays intact", () => {
 
 describe("hero entries wait for the page to be visible", () => {
   it("starts immediately on a direct page load", () => {
-    const transition = useMountTransition("/infuser");
+    const transition = useMountTransition("/infuser/les-cinq-crus");
     const reveal = vi.fn();
     transition.afterReveal(reveal);
     expect(reveal).toHaveBeenCalledOnce();
   });
 
   it("waits through coverage, asset decoding and uncovering", async () => {
-    const transition = useMountTransition("/ressentir");
-    transition.navigate("/infuser");
+    const transition = useMountTransition("/ressentir/nos-origines");
+    transition.navigate("/infuser/les-cinq-crus");
     const reveal = vi.fn();
     transition.afterReveal(reveal);
     expect(reveal).not.toHaveBeenCalled();
@@ -153,8 +153,8 @@ describe("hero entries wait for the page to be visible", () => {
   });
 
   it("does not start an unmounted hero after uncovering", async () => {
-    const transition = useMountTransition("/ressentir");
-    transition.navigate("/infuser");
+    const transition = useMountTransition("/ressentir/nos-origines");
+    transition.navigate("/infuser/les-cinq-crus");
     const reveal = vi.fn();
     const unsubscribe = transition.afterReveal(reveal);
     unsubscribe();
@@ -170,8 +170,8 @@ describe("hero entries wait for the page to be visible", () => {
 
 describe("interruptions during a transition", () => {
   it("runs a link chosen while the curtain is leaving once it has left", async () => {
-    const transition = useMountTransition("/ressentir");
-    transition.navigate("/infuser");
+    const transition = useMountTransition("/ressentir/nos-origines");
+    transition.navigate("/infuser/les-cinq-crus");
     vi.mocked(gsap.to).mock.calls[0][1]?.onComplete?.();
     harness.setups[1]();
     harness.frames[0]();
@@ -186,16 +186,16 @@ describe("interruptions during a transition", () => {
   });
 
   it("stops the page lift and restores the scroll position on back navigation", () => {
-    const transition = useMountTransition("/ressentir");
+    const transition = useMountTransition("/ressentir/nos-origines");
     Object.assign(window, { scrollY: 640 });
-    transition.navigate("/infuser");
+    transition.navigate("/infuser/les-cinq-crus");
     const lift = vi.mocked(gsap.to).mock.results[0].value as { kill: ReturnType<typeof vi.fn> };
     const cover = vi.mocked(gsap.to).mock.calls.find(([, vars]) => vars?.yPercent === 0);
     cover?.[1]?.onComplete?.();
     harness.lenis.scrollTo.mockClear();
 
     const popstate = vi.mocked(window.addEventListener).mock.calls.find(([type]) => type === "popstate")?.[1] as () => void;
-    Object.assign(window, { location: new URL("/ressentir", "https://sorna.example") });
+    Object.assign(window, { location: new URL("/ressentir/nos-origines", "https://sorna.example") });
     popstate();
     expect(lift.kill).toHaveBeenCalled();
     harness.frames.at(-1)?.();

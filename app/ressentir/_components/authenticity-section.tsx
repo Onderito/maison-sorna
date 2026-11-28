@@ -30,14 +30,14 @@ export default function AuthenticitySection() {
   }
 
   return (
-    <section ref={sectionRef} id="la-preuve" className={styles.section} aria-labelledby="authenticity-title"
+    <section ref={sectionRef} id="engagements" className={styles.section} aria-labelledby="authenticity-title"
       onFocusCapture={(event) => {
         if (event.target.matches(":focus-visible")) revealImmediately();
       }}
     >
       <header className={styles.header}>
         <h2 id="authenticity-title" className={styles.title}>
-          <span className={styles.titleMask}><span data-proof-title>La preuve</span></span>
+          <span className={styles.titleMask}><span data-proof-title>Nos engagements</span></span>
         </h2>
         <p data-proof-introduction>Nous ne revendiquons que ce qui a été mesuré.</p>
       </header>

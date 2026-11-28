@@ -56,10 +56,10 @@ export function useOriginChapterReveal() {
         const isHeader = block.hasAttribute("data-origin-header");
         const isPhoto = block.hasAttribute("data-origin-photo");
         if (!isHeader && !isPhoto) {
-          const paragraph = block.querySelector("p");
-          if (!paragraph) return;
+          const paragraphs = block.querySelectorAll("p");
+          if (!paragraphs.length) return;
           let copyTrigger: ScrollTrigger | null = null;
-          splits.push(SplitText.create(paragraph, {
+          splits.push(SplitText.create(paragraphs, {
             type: "lines",
             mask: "lines",
             linesClass: "origin-copy-line",
@@ -116,7 +116,7 @@ export function useOriginChapterReveal() {
           if (details.length) entrance.fromTo(details, { opacity: 0, y: 12 }, {
               opacity: 1, y: 0, duration: 0.8, clearProps: "opacity,transform",
             }, 0);
-          entrance.fromTo(characters, { yPercent: 120 }, {
+          if (characters.length) entrance.fromTo(characters, { yPercent: 120 }, {
               yPercent: 0, duration: 1, stagger: 0.055, clearProps: "transform",
             }, 0.12);
         } else if (isPhoto) {

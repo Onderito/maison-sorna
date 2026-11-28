@@ -1,5 +1,5 @@
 import Image from "next/image";
-import ScrollImageIntroduction from "@/components/scroll-image-introduction";
+import UniversHero from "@/components/univers-hero";
 import ProcessTransitions from "@/app/infuser/_components/process-transitions";
 import styles from "./accord-section.module.css";
 
@@ -13,14 +13,14 @@ const accords = [
 
 export default function AccordSection() {
   return <div className={styles.section}>
-    <ScrollImageIntroduction id="l-art-de-l-accord" imageSrc="/recevoir/accords/art-de-l-accord.png">
-      <h2 id="l-art-de-l-accord-title" className={styles.title}>
-        <span data-introduction-heading-mask><span data-introduction-heading>L’art de l’accord</span></span>
-      </h2>
-      <p data-introduction-copy className={styles.introductionCopy}>
-        Nos crus s’infusent plusieurs fois. À chaque infusion, le thé évolue et révèle d’autres nuances. Un même cru peut ainsi accompagner toute une carte, de l’entrée au dessert.
-      </p>
-    </ScrollImageIntroduction>
+    <UniversHero
+      secondary
+      id="l-art-de-l-accord"
+      title="L’art de l’accord"
+      imageSrc="/recevoir/accords/art-de-l-accord.png"
+      subtitle="Nos crus s’infusent plusieurs fois. À chaque infusion, le thé évolue et révèle d’autres nuances. Un même cru peut ainsi accompagner toute une carte, de l’entrée au dessert."
+      scrollTarget="#accord-0"
+    />
     <ProcessTransitions className={styles.panels}>
       {accords.map((accord, index) => <article key={accord.tea} className={styles.panel} data-process-panel data-process-stacked={index > 0 || undefined} style={{ zIndex: index + 1 }} aria-labelledby={`accord-${index}`}>
         <div className={styles.editorial}>

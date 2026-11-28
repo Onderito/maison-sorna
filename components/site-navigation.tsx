@@ -7,7 +7,6 @@ import { useSiteNavigation } from "@/animations/use-site-navigation";
 import { createPortal } from "react-dom";
 
 import CartButton from "./cart-button";
-import { useCart } from "./cart-provider";
 import CustomerAccountLink from "@/components/customer-account-link";
 import MobileNavigation from "@/components/mobile-navigation";
 import NavigationSubmenu from "@/components/navigation-submenu";
@@ -31,10 +30,9 @@ type SiteNavigationProps = {
 
 export default function SiteNavigation({ overlay = false, tone = "auto" }: SiteNavigationProps) {
   const pathname = usePathname();
-  const { cart, isOpen } = useCart();
   const hydrated = useSyncExternalStore(subscribeToHydration, clientSnapshot, serverSnapshot);
   const { headerRef, barRef, surfaceRef, state: scrollState } = useSiteNavigation(overlay, pathname, hydrated);
-  const { hidden, surface } = scrollState;
+  const { surface } = scrollState;
   const light = !surface && tone === "light";
   const header = (
     <header
@@ -42,7 +40,6 @@ export default function SiteNavigation({ overlay = false, tone = "auto" }: SiteN
       className={styles.header}
       data-docked={scrollState.docked}
       data-surface={surface}
-      data-hidden={hidden}
       data-light={light}
     >
       <span ref={surfaceRef} className={styles.surface} aria-hidden="true" />
@@ -53,7 +50,7 @@ export default function SiteNavigation({ overlay = false, tone = "auto" }: SiteN
           {navigation.map((item) => {
             const links = getNavigationSubmenuLinks(item.href);
             return links ? (
-              <NavigationSubmenu key={`${item.href}:${pathname}`} current={pathname === item.href} label={item.label} href={item.href} links={links} />
+              <NavigationSubmenu key={`${item.href}:${pathname}`} current={false} label={item.label} currentPath={pathname} links={links} />
             ) : (
             <Link key={item.href} href={item.href} className={styles.navLink} aria-current={pathname === item.href ? "page" : undefined}>
               {item.label}
@@ -67,7 +64,7 @@ export default function SiteNavigation({ overlay = false, tone = "auto" }: SiteN
             Fr
             <svg width="8" height="5" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="m1 1 4 4 4-4" stroke="currentColor" strokeWidth="1" /></svg>
           </button>
-          <CartButton className={styles.cart} />
+          <CartButton iconOnly className={styles.cart} />
           <CustomerAccountLink className={styles.accountLink} />
         </div>
       </div>
@@ -77,9 +74,7 @@ export default function SiteNavigation({ overlay = false, tone = "auto" }: SiteN
   return (
     <>
       {!overlay && <div className={styles.spacer} aria-hidden="true" />}
-      {hydrated ? createPortal(<>{header}
-        {!!cart?.totalQuantity && <CartButton className={`${styles.floatingCart} ${hidden && !isOpen ? styles.floatingVisible : ""}`} />}
-      </>, document.body) : header}
+      {hydrated ? createPortal(header, document.body) : header}
     </>
   );
 }

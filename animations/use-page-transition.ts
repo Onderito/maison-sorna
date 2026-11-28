@@ -1,5 +1,6 @@
 "use client";
 
+import { editorialPagePaths } from "../components/navigation-submenu-links";
 import { useRef } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLenis } from "lenis/react";
@@ -9,7 +10,7 @@ import { ScrollTrigger } from "./scroll-trigger";
 
 gsap.registerPlugin(CustomEase);
 
-const editorialPaths = new Set(["/", "/infuser", "/appliquer", "/ressentir", "/recevoir"]);
+const editorialPaths = new Set(editorialPagePaths);
 type TransitionController = {
   navigate: (href: string) => boolean;
   committed: (pathname: string) => void;

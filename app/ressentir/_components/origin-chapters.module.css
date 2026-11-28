@@ -19,7 +19,7 @@
   flex-shrink: 0;
 }
 .letterHeading { min-width: 0; }
-.letterLabel { margin-bottom: 16px; font-size: clamp(11px, 0.85vw, 14px); line-height: 1.4; letter-spacing: 0.14em; text-transform: uppercase; }
+.letterLabel { font-size: clamp(11px, 0.85vw, 14px); line-height: 1.4; letter-spacing: 0.14em; text-transform: uppercase; }
 .letterTitle { font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: var(--origin-chapter-title); line-height: 0.95; font-weight: 400; text-transform: uppercase; }
 .titleLetters { display: inline-flex; }
 .characterMask { display: inline-block; overflow: clip; padding: 0.14em 0.04em; margin: -0.14em -0.04em; }
@@ -28,6 +28,8 @@
 .letterIntroduction, .letterDescription { min-width: 0; font-size: 18px; line-height: 1.5; }
 :is(.letterIntroduction, .letterDescription) p { font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: 40px; font-weight: 400; line-height: 1.15; text-align: left; text-indent: var(--copy-indent); }
 .letterChapter p { text-wrap: pretty; }
+.letterChapter .originParagraph { text-wrap: balance; }
+.letterChapter .originParagraph:not(:first-child) { --copy-indent: 0; }
 .letterChapter strong { color: var(--chapter-sage); font-weight: 700; }
 
 :is(.sancerre, .orna, .landscape) .letterHeader { grid-column: 1 / -1; grid-row: 1; }
@@ -53,7 +55,7 @@
   :is(.letterIntroduction, .letterDescription) p { font-size: 28px; line-height: 1.2; }
   .letterHeader { gap: 24px; }
   .letter { font-size: 112px; }
-  .letterLabel { margin-bottom: 12px; font-size: 10px; letter-spacing: 0.1em; }
+  .letterLabel { font-size: 10px; letter-spacing: 0.1em; }
   .letterIntroduction, .letterDescription { font-size: 16px; }
 
   :is(.sancerre, .orna, .landscape) .letterHeader { grid-column: 1 / -1; grid-row: 1; }

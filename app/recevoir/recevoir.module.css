@@ -43,8 +43,8 @@
 .tasting > p:not(.eyebrow) { max-width: 660px; margin-inline: auto; font-size: 18px; line-height: 1.8; }
 .buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin: 40px 0 24px; }
 .button, .secondaryButton { display: inline-flex; justify-content: space-between; align-items: center; gap: 32px; min-height: 52px; padding: 16px 24px; font: inherit; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border: 1px solid var(--foreground); }
-.button { background: var(--button); color: var(--text-on-dark); }
-.secondaryButton { color: var(--foreground); }
+.button { background: var(--sage); border-color: var(--sage); color: var(--text-on-dark); text-transform: none; }
+.secondaryButton { color: var(--foreground); text-transform: none; }
 .tasting > .tastingNote { font-size: 14px !important; }
 .request { position: relative; isolation: isolate; display: grid; align-items: center; min-height: max(640px, calc(100svh - 104px)); padding: 32px max(32px, 6vw); }
 .requestImage { z-index: -2; object-fit: cover; object-position: 36% center; }
@@ -55,7 +55,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .page[data-reception-pending] :is([data-reception-text], [data-reception-detail]) { visibility: hidden; }
   .page[data-reception-pending] [data-reception-panel] { opacity: 0; }
-  .page[data-reception-pending] [data-reception-photo="founders"] { transform: scale(.68); }
+  .page[data-reception-pending] [data-reception-photo="tea"] { transform: scale(.68); }
   .page[data-reception-pending] [data-reception-photo="hospitality"] { transform: scale(.92); }
 }
 @media (min-width: 768px) and (max-width: 1023px) {

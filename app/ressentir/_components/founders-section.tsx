@@ -12,17 +12,8 @@ const founders = [
       "Le thé est arrivé de la même manière. Je l’ai goûté comme je goûtais un vin, en cherchant le lieu derrière ce que j’avais dans la tasse. SÖRNA vient de là. Aujourd’hui encore, je prépare moi-même chaque commande.",
     ],
   },
-  {
-    id: "antoine",
-    name: "Antoine",
-    role: "Associé",
-    paragraphs: [
-      "Je viens de Sancerre, où j’ai grandi. Pendant douze ans, j’ai été ouvrier viticole. La taille, les vendanges, et entre les deux, des milliers de gestes répétés, pied après pied.",
-      "La vigne m’a appris la patience et la précision. J’ai rejoint SÖRNA parce que j’y ai retrouvé cette exigence de partir de ce que la terre donne, et d’accorder du soin à chaque geste.",
-    ],
-  },
 ];
 
 export default function FoundersSection() {
-  return <ProfilesSection id="les-fondateurs" label="Les fondateurs de la Maison" profiles={founders} />;
+  return <ProfilesSection id="les-fondateurs" label="Le fondateur de la Maison" profiles={founders} />;
 }

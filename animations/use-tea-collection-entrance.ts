@@ -19,11 +19,10 @@ export function useTeaCollectionEntrance() {
     const section = sectionRef.current;
     if (!section) return;
     const header = section.querySelector<HTMLElement>("[data-collection-header]");
-    const eyebrow = section.querySelector<HTMLElement>("[data-collection-eyebrow]");
     const title = section.querySelector<HTMLElement>("[data-collection-title]");
     const introduction = section.querySelector<HTMLElement>("[data-collection-introduction]");
     const cards = Array.from(section.querySelectorAll<HTMLElement>("[data-collection-card]"));
-    if (!header || !eyebrow || !title || !introduction || !cards.length) return;
+    if (!header || !title || !introduction || !cards.length) return;
 
     const media = gsap.matchMedia();
     media.add({
@@ -38,7 +37,7 @@ export function useTeaCollectionEntrance() {
       triggers.current = [];
       const innerElements = cards.flatMap((card) => Array.from(card.querySelectorAll<HTMLElement>("[data-collection-reveal]")));
       if (context.conditions?.reduced) {
-        gsap.set([eyebrow, title, introduction, ...cards, ...innerElements], { clearProps: "transform,opacity" });
+        gsap.set([title, introduction, ...cards, ...innerElements], { clearProps: "transform,opacity" });
         seenHeading.current = true;
         cards.forEach((card) => seenCards.current.add(card));
         return;
@@ -48,7 +47,7 @@ export function useTeaCollectionEntrance() {
       // Completed elements stay visible; unfinished entrances are built again.
       const completedCards = cards.filter((card) => seenCards.current.has(card));
       if (completedCards.length) gsap.set([...completedCards, ...completedCards.flatMap((card) => Array.from(card.querySelectorAll<HTMLElement>("[data-collection-reveal]")))], { clearProps: "transform,opacity" });
-      if (seenHeading.current) gsap.set([eyebrow, title, introduction], { clearProps: "transform,opacity" });
+      if (seenHeading.current) gsap.set([title, introduction], { clearProps: "transform,opacity" });
 
       // Group any cards sharing a row before writing transforms. On desktop
       // each large card now has its own entrance as it reaches the viewport.
@@ -68,7 +67,6 @@ export function useTeaCollectionEntrance() {
           onComplete: () => { seenHeading.current = true; },
           scrollTrigger: { trigger: header, start: "top 80%", once: true },
         })
-          .fromTo(eyebrow, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.4 }, 0)
           .fromTo(title, { yPercent: 110 }, { yPercent: 0, duration: 0.8 }, 0.04)
           .fromTo(introduction, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, 0.18);
         entrances.current.push(headingEntrance);

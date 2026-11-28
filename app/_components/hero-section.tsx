@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { ReactNode } from "react";
 import SeamlessBackgroundVideo from "@/components/seamless-background-video";
 import SiteNavigation from "@/components/site-navigation";
@@ -56,17 +55,6 @@ export function HeroSection({
         <div className="absolute inset-0 z-10 flex items-center justify-center px-4 pt-14 text-center md:px-11 md:pt-0">
           <div className="flex w-full max-w-[1640px] flex-col items-center gap-7 md:gap-10">
             <div className="flex w-full flex-col items-center gap-3 md:gap-4">
-              <div data-hero-monogram className="relative h-[clamp(5.75rem,11.9vh,8.3125rem)] w-[clamp(4.5rem,6.02vw,6.5rem)] shrink-0 overflow-hidden">
-                <Image
-                  src="/logos/sorna-beige.png"
-                  alt=""
-                  width={330}
-                  height={708}
-                  priority
-                  className="h-full w-full object-contain"
-                />
-              </div>
-
               <h1
                 id="hero-title"
                 data-hero-title
@@ -77,7 +65,7 @@ export function HeroSection({
             </div>
             <div className={styles.introduction}>
               <p data-hero-copy className={styles.copy}><span className={styles.textMask}><span data-hero-copy-line className={styles.textLine}>Des thés de terroir, des soins anhydre.</span></span></p>
-              <TransitionLink href="/infuser#les-cuvees" className={styles.cta} data-hero-action>
+              <TransitionLink href="/infuser/les-cinq-crus" className={styles.cta} data-hero-action>
                 Découvrir les crus
               </TransitionLink>
             </div>

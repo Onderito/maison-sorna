@@ -17,7 +17,9 @@
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  border-bottom: 1px solid currentColor;
+  padding: 12px 20px;
+  background: #838d76;
+  color: var(--text-on-dark);
   font-size: 14px;
   transition: opacity 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
 }

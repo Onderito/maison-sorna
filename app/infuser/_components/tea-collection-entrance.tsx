@@ -1,24 +1,50 @@
 "use client";
 
 import { useLenis } from "lenis/react";
-import { useEffect, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useTeaCollectionEntrance } from "@/animations/use-tea-collection-entrance";
+import { ScrollTrigger } from "@/animations/scroll-trigger";
 import styles from "./tea-collection.module.css";
+
+const FilterContext = createContext<{ family: string; setFamily: (family: string) => void }>({
+  family: "",
+  setFamily: () => {},
+});
+
+export function TeaCollectionFilters({ families }: { families: string[] }) {
+  const { family, setFamily } = useContext(FilterContext);
+
+  return (
+    <div className={styles.filters} role="group" aria-label="Filtrer par type de thé">
+      {["", ...families].map((option) => (
+        <button key={option} type="button" aria-pressed={family === option} onClick={() => setFamily(option)}>
+          {option || "Tous"}
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export default function TeaCollectionEntrance({ children }: { children: ReactNode }) {
   const lenis = useLenis();
   const { sectionRef, revealImmediately } = useTeaCollectionEntrance();
+  const [family, setFamily] = useState("");
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
     const links = Array.from(section.querySelectorAll<HTMLAnchorElement>("[data-collection-nav]"));
     const cards = Array.from(section.querySelectorAll<HTMLElement>("[data-collection-card]"));
+    [...links, ...cards].forEach((item) => {
+      item.hidden = Boolean(family && item.dataset.teaFamily !== family);
+    });
+    ScrollTrigger.refresh();
     let frame = 0;
     let activeHash = "";
     const update = () => {
       const marker = innerHeight * 0.3;
-      const current = cards.reduce<HTMLElement | undefined>((selected, card) =>
-        card.getBoundingClientRect().top <= marker ? card : selected, cards[0]);
+      const visibleCards = cards.filter((card) => !card.hidden);
+      const current = visibleCards.reduce<HTMLElement | undefined>((selected, card) =>
+        card.getBoundingClientRect().top <= marker ? card : selected, visibleCards[0]);
       if (!current || activeHash === `#${current.id}`) return;
       activeHash = `#${current.id}`;
       links.forEach((link) => {
@@ -40,9 +66,10 @@ export default function TeaCollectionEntrance({ children }: { children: ReactNod
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
-  }, [sectionRef, children]);
+  }, [sectionRef, children, family]);
 
   return (
+    <FilterContext.Provider value={{ family, setFamily }}>
     <section
       ref={sectionRef}
       id="les-cuvees"
@@ -77,5 +104,6 @@ export default function TeaCollectionEntrance({ children }: { children: ReactNod
     >
       {children}
     </section>
+    </FilterContext.Provider>
   );
 }

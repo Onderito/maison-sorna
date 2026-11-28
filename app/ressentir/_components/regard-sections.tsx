@@ -7,41 +7,42 @@ import OriginChapterReveal from "./origin-chapter-reveal";
 type RegardSection = {
   id: string;
   title: string;
-  introduction: string;
+  introduction?: ReactNode[];
   images: { main: string; inset: string; detail: string };
   alts?: { inset?: string; detail?: string };
-  leftTitle: string;
-  leftText: ReactNode;
+  openingNote?: { title: string; text: ReactNode[] };
   rightTitle: string;
-  rightText: ReactNode;
-  ingredient?: { title: string; text: ReactNode };
+  rightText: ReactNode[];
+  ingredient?: { title: string; text: ReactNode[] };
 };
 
 const sections: RegardSection[] = [
   {
     id: "le-the",
     title: "Le thé",
-    introduction: "Ce regard s’est d’abord posé sur les monts Wuyi, au nord du Fujian, en Chine. Comme à Sancerre, la roche, l’altitude et l’exposition y façonnent la feuille, d’une parcelle à l’autre.",
+    introduction: ["Ce regard s’est d’abord posé sur les monts Wuyi, au nord du Fujian, en Chine.", "Comme à Sancerre, la roche, l’altitude et l’exposition y façonnent la feuille, d’une parcelle à l’autre."],
     images: { main: "/figma/infuser/hero-wuyi.png", inset: "/figma/ressentir/regard/le-the.png", detail: "/figma/ressentir/regard/le-the-oolong-bambou.webp" },
     alts: { detail: "Feuilles d’oolong roulées et séchées sur un plateau traditionnel en bambou tressé" },
-    leftTitle: "Le charme de la roche",
-    leftText: <>Sur les oolongs de roche, le massif laisse une signature que l’on appelle là-bas <strong>yan yun</strong> : une minéralité qui persiste longtemps en bouche. Chaque falaise, chaque vallée imprime la sienne.</>,
     rightTitle: "Rien que la feuille",
-    rightText: <><strong>Cinq crus</strong> cueillis au printemps, sans assemblage <strong>ni arôme ajouté.</strong> Dans la tasse, ce que la feuille a reçu de son sol et de ceux qui l’ont travaillée.</>,
+    rightText: [<><strong>Cinq crus</strong> cueillis au printemps, sans assemblage <strong>ni arôme ajouté.</strong></>, "Dans la tasse, ce que la feuille a reçu de son sol et de ceux qui l’ont travaillée."],
   },
   {
     id: "le-soin",
     title: "Le soin",
-    introduction: "Du thé au soin, la démarche ne change pas, connaître chaque matière, et ne l’employer que pour ce qu’elle apporte.",
     images: { main: "/figma/ressentir/regard/le-soin-creme.webp", inset: "/figma/ressentir/regard/le-soin-epaule.webp", detail: "/figma/ressentir/regard/bakuchi.jpg" },
     alts: { inset: "Main posée délicatement sur l’épaule d’une femme, près du cou et de la clavicule, dans une lumière dorée" },
-    leftTitle: "Anhydre",
-    leftText: <><strong>Sans eau</strong>, les formules n’ont pas besoin de conservateur. Elles sont aussi <strong>sans parfum.</strong></>,
-    ingredient: { title: "Le bakuchiol", text: <>Dans nos soins, le thé rencontre la vigne et le <strong>bakuchiol</strong>, un actif issu des graines du bakuchi (<em>Psoralea corylifolia</em>).</> },
+    openingNote: { title: "Anhydre", text: [<><strong>Sans eau</strong>, les formules n’ont pas besoin de conservateur.</>, <>Elles sont aussi<br /><strong>sans parfum.</strong></>] },
+    ingredient: { title: "Le bakuchiol", text: [<>Dans nos soins, le thé rencontre la vigne et le <strong>bakuchiol</strong>, un actif issu des graines du bakuchi (<em>Psoralea corylifolia</em>).</>] },
     rightTitle: "Cinq soins",
-    rightText: <><strong>Cinq formules</strong>, une gamme volontairement courte. Peu d’ingrédients, et pour chacun, une raison précise d’être là.</>,
+    rightText: [<><strong>Cinq formules,</strong> une gamme volontairement courte.</>, "Peu d’ingrédients, et pour chacun, une raison précise d’être là."],
   },
 ];
+
+function Sentences({ sentences }: { sentences: ReactNode[] }) {
+  return sentences.map((sentence, index) => (
+    <p className={styles.sentence} key={index}>{sentence}</p>
+  ));
+}
 
 function ChapterPhoto({ src, className, sizes, alt = "", caption }: { src: string; className: string; sizes: string; alt?: string; caption?: ReactNode }) {
   return (
@@ -98,44 +99,35 @@ export default function RegardSections() {
       <OriginChapterReveal
         key={section.id}
         id={section.id}
-        className={`${chapterStyles.letterChapter} ${isCare ? styles.care : chapterStyles.landscape}`}
+        className={`${chapterStyles.letterChapter} ${styles.editorial} ${isCare ? styles.care : styles.teaSection}`}
         aria-labelledby={`${section.id}-title`}
       >
         <ChapterHeading id={section.id} title={section.title} />
         {isCare ? <>
-          <div className={styles.careOpening}>
-            <div className={`${chapterStyles.letterIntroduction} ${styles.careIntroduction}`} data-origin-copy><p>{section.introduction}</p></div>
-            <div className={`${chapterStyles.letterDescription} ${styles.notes} ${styles.careAnhydre}`} data-origin-copy>
-              <h3>{section.leftTitle}</h3>
-              <p>{section.leftText}</p>
-            </div>
-          </div>
+          {section.openingNote && <div className={`${chapterStyles.letterDescription} ${styles.notes} ${styles.careAnhydre}`} data-origin-copy>
+            <h3>{section.openingNote.title}</h3>
+            <Sentences sentences={section.openingNote.text} />
+          </div>}
           <ChapterPhoto src={section.images.main} className={styles.careTexture} sizes="(max-width: 767px) 75vw, (max-width: 1199px) 50vw, 42vw" />
           <div className={`${chapterStyles.letterDescription} ${styles.notes} ${styles.careRange}`} data-origin-copy>
             <h3>{section.rightTitle}</h3>
-            <p>{section.rightText}</p>
+            <Sentences sentences={section.rightText} />
           </div>
           <ChapterPhoto src={section.images.inset} alt={section.alts?.inset} className={styles.careApplication} sizes="(max-width: 767px) 100vw, (max-width: 1199px) 75vw, 50vw" />
           {section.ingredient && <div className={`${chapterStyles.letterDescription} ${styles.notes} ${styles.careIngredient}`} data-origin-copy>
             <h3>{section.ingredient.title}</h3>
-            <p>{section.ingredient.text}</p>
+            <Sentences sentences={section.ingredient.text} />
           </div>}
           <BakuchiPhoto src={section.images.detail} className={styles.carePlant} />
         </> : <>
-          <ChapterPhoto src={section.images.main} className={chapterStyles.mainPhoto} sizes="(max-width: 1199px) 100vw, 65vw" />
-          <div className={chapterStyles.letterIntroduction} data-origin-copy><p>{section.introduction}</p></div>
-          <ChapterPhoto src={section.images.inset} className={`${chapterStyles.insetPhoto} ${styles.teaInset}`} sizes="(max-width: 767px) 50vw, (max-width: 1199px) 42vw, 25vw" />
-          <ChapterPhoto src={section.images.detail} alt={section.alts?.detail} className={`${chapterStyles.detailPhoto} ${styles.teaDetail}`} sizes="(max-width: 767px) 42vw, 33vw" />
-          <div className={`${chapterStyles.letterDescription} ${styles.notes} ${styles.teaNotes}`}>
-            <div data-origin-copy>
-              <h3>{section.leftTitle}</h3>
-              <p>{section.leftText}</p>
-            </div>
-            <div data-origin-copy>
-              <h3>{section.rightTitle}</h3>
-              <p>{section.rightText}</p>
-            </div>
+          <ChapterPhoto src={section.images.main} className={styles.teaMain} sizes="(max-width: 767px) 92vw, 66vw" />
+          {section.introduction && <div className={`${chapterStyles.letterIntroduction} ${styles.teaIntroduction}`} data-origin-copy><Sentences sentences={section.introduction} /></div>}
+          <ChapterPhoto src={section.images.inset} className={styles.teaInset} sizes="(max-width: 767px) 75vw, 42vw" />
+          <div className={`${chapterStyles.letterDescription} ${styles.notes} ${styles.teaNotes}`} data-origin-copy>
+            <h3>{section.rightTitle}</h3>
+            <Sentences sentences={section.rightText} />
           </div>
+          <ChapterPhoto src={section.images.detail} alt={section.alts?.detail} className={styles.teaDetail} sizes="(max-width: 767px) 75vw, 42vw" />
         </>}
       </OriginChapterReveal>
     );

@@ -33,9 +33,7 @@ export function useHeroTextReveal(afterPageReveal?: AfterPageReveal) {
       }
 
       const copy = content.querySelector<HTMLElement>("[data-hero-copy]");
-      const monogram = content.querySelector<HTMLElement>("[data-hero-monogram]");
       const actions = Array.from(content.querySelectorAll<HTMLElement>("[data-hero-action]"));
-      const details = [...(monogram ? [monogram] : []), ...actions];
       const fixedTitle = title.querySelector<HTMLElement>("[data-hero-title-line]");
       const fixedCopy = copy?.querySelector<HTMLElement>("[data-hero-copy-line]");
       const fixedLines = fixedTitle && fixedCopy ? [fixedTitle, fixedCopy] : [];
@@ -57,7 +55,7 @@ export function useHeroTextReveal(afterPageReveal?: AfterPageReveal) {
         if (started.current) {
           // A font or width change settles the composition being read.
           finishRef.current = null;
-          gsap.set([...fixedLines, ...details], { clearProps: "opacity,transform" });
+          gsap.set([...fixedLines, ...actions], { clearProps: "opacity,transform" });
           return;
         }
 
@@ -66,22 +64,21 @@ export function useHeroTextReveal(afterPageReveal?: AfterPageReveal) {
         // line beyond that space so no dots or letter fragments peek out.
         gsap.set(titleLines, { yPercent: fixedLines.length ? 150 : 115 });
         if (fixedTitle && fixedCopy) gsap.set(fixedCopy, { yPercent: 150 });
-        gsap.set(details, { opacity: 0, y: 8 });
+        gsap.set(actions, { opacity: 0, y: 8 });
         const entrance = gsap.timeline({
           paused: true,
           defaults: { ease: "power2.out" },
           onStart: () => { started.current = true; },
           onComplete: () => {
             // Keep measured line masks to preserve the centered composition.
-            gsap.set([...fixedLines, ...self.lines, ...self.words, ...details], { clearProps: "transform,opacity" });
+            gsap.set([...fixedLines, ...self.lines, ...self.words, ...actions], { clearProps: "transform,opacity" });
           },
-        }).addLabel("monogramme", 0)
+        })
           .addLabel("titre", 0.14)
           .to(titleLines, { yPercent: 0, duration: 0.8, stagger: 0.08 }, "titre")
           .addLabel("sous-titre", 0.44)
           .addLabel("invitation", 0.68);
 
-        if (monogram) entrance.to(monogram, { opacity: 1, y: 0, duration: 0.3 }, "monogramme");
         if (fixedTitle && fixedCopy) {
           entrance.to(fixedCopy, { yPercent: 0, duration: 0.8 }, "sous-titre");
         } else if (copy) {
