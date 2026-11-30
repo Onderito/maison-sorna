@@ -25,7 +25,7 @@ export function TeaCollectionFilters({ families }: { families: string[] }) {
   );
 }
 
-export default function TeaCollectionEntrance({ children }: { children: ReactNode }) {
+export default function TeaCollectionEntrance({ children, className = "" }: { children: ReactNode; className?: string }) {
   const lenis = useLenis();
   const { sectionRef, revealImmediately } = useTeaCollectionEntrance();
   const [family, setFamily] = useState("");
@@ -73,7 +73,7 @@ export default function TeaCollectionEntrance({ children }: { children: ReactNod
     <section
       ref={sectionRef}
       id="les-cuvees"
-      className={styles.section}
+      className={`${styles.section} ${className}`}
       aria-labelledby="collection-title"
       onClick={(event) => {
         if (!(event.target instanceof Element)) return;

@@ -9,7 +9,7 @@
 .filters { display: flex; flex-wrap: wrap; gap: 8px; max-width: 446px; margin-top: 24px; }
 .filters button { min-height: 36px; padding: 8px 12px; border: 1px solid rgb(64 32 12 / 25%); color: var(--text-on-light); font-size: 13px; line-height: 1.3; cursor: pointer; }
 .filters button[aria-pressed="true"] { border-color: #838d76; background: #838d76; color: var(--text-on-dark); }
-.filters button:focus-visible { outline: 2px solid var(--button); outline-offset: 3px; }
+.filters button:focus-visible { outline: 2px solid var(--text-on-light); outline-offset: 3px; }
 .navigation { display: flex; flex-direction: column; max-width: 446px; gap: 0; margin-top: 32px; }
 .navigation a[hidden], .collection > li[hidden] { display: none; }
 .navigation a { display: grid; grid-template-columns: 24px minmax(0, 1fr) 20px; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; color: rgb(64 32 12 / 65%); font-size: 18px; text-decoration: none; transition: color 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color 200ms ease; }
@@ -20,12 +20,12 @@
 .navFamily { font-size: 13px; font-weight: 400; color: rgb(64 32 12 / 70%); }
 .navArrow { opacity: 0; transform: translateX(-4px); transition: opacity 200ms ease, transform 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
 .navigation a[aria-current] .navArrow { opacity: 1; transform: translateX(0); }
-.navigation a:focus-visible, .card:focus-visible { outline: 2px solid var(--button); outline-offset: 6px; }
+.navigation a:focus-visible, .card:focus-visible { outline: 2px solid var(--text-on-light); outline-offset: 6px; }
 .collection { display: flex; flex-direction: column; gap: 60px; list-style: none; margin: 0; padding: 0; min-width: 0; }
 .collection > li { min-width: 0; scroll-margin-top: 0; }
 .card { position: relative; display: flex; min-height: 100%; flex-direction: column; border: 1px solid rgb(64 32 12 / 20%); background: var(--background); color: inherit; text-decoration: none; transition: border-color 200ms ease; }
 .number { position: absolute; z-index: 1; top: 16px; right: 24px; color: #838d76; font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: 32px; line-height: 1; }
-.favoriteLabel { position: absolute; z-index: 1; top: 56px; left: 24px; max-width: calc(100% - 48px); padding: 8px 12px; background: var(--button); color: var(--text-on-dark); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.04em; }
+.favoriteLabel { position: absolute; z-index: 1; top: 56px; left: 24px; max-width: calc(100% - 48px); padding: 8px 12px; background: var(--text-on-light); color: var(--text-on-dark); font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.04em; }
 .artwork { position: relative; aspect-ratio: 1.3; overflow: hidden; }
 .botanical { object-fit: contain; padding: 80px 21% 24px; }
 .copy { display: flex; flex-direction: column; gap: 16px; padding: 24px; }
@@ -42,12 +42,52 @@
 .ending { max-width: 720px; margin: 144px auto 0; padding-top: 16px; text-align: center; }
 .statement { font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: 40px; font-weight: 400; line-height: 1.15; text-align: left; text-indent: 24%; text-wrap: pretty; }
 .statementSignature { margin-top: 24px; font-size: 12px; letter-spacing: 0.12em; }
+/* Homepage strip: the five cards side by side, same card design scaled down. */
+/* Homepage rhythm: 96px between sections. */
+.section.rowSection { padding-top: 96px; padding-bottom: 0; }
+/* Homepage titles share the hero title's colour. */
+.rowSection .header h2 { color: rgb(64 32 12 / 80%); }
+.rowTop { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-bottom: 40px; }
+.rowTop .filters { flex-shrink: 0; justify-content: flex-end; max-width: none; margin-top: 0; }
+.collection.row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.row .card { height: 100%; }
+.row .copy { flex: 1; gap: 8px; padding: 16px; }
+.row .copy > :last-child { margin-top: auto; padding-top: 8px; }
+.row .copy h3 { font-size: 24px; }
+.row .description { font-size: 14px; line-height: 1.4; color: rgb(64 32 12 / 70%); }
+.row .artwork { aspect-ratio: 1.15; }
+.row .botanical { padding: 48px 18% 4px; }
+.row .family { top: 16px; left: 16px; font-size: 13px; }
+.row .favoriteLabel { top: 44px; left: 16px; }
+.row .favoriteLabel { padding: 6px 10px; font-size: 11px; }
+.row .number { top: 12px; right: 16px; font-size: 24px; }
+.row .bottom { flex-wrap: nowrap; gap: 12px; }
+.row .discover { min-height: 40px; padding: 8px 14px; font-size: 14px; }
 @media (hover: hover) and (pointer: fine) {
   .navigation a:hover { color: var(--text-on-light); }
   a.card:hover { border-color: rgb(64 32 12 / 45%); }
   a.card:hover .discover { background: #727e68; }
 }
 @media (max-width: 1199px) {
+  /* Below five comfortable columns the strip scrolls sideways instead. */
+  .collection.row {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    margin-inline: calc(var(--layout-margin) * -1);
+    padding-inline: var(--layout-margin);
+    scroll-padding-inline: var(--layout-margin);
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+  .collection.row > li { flex: 0 0 min(320px, 78vw); scroll-snap-align: start; }
+  .rowTop { flex-direction: column; align-items: center; }
+  .rowTop .filters { justify-content: center; }
+  .row .copy h3 { font-size: 24px; }
+  .row .artwork { aspect-ratio: 1.15; }
+  .row .botanical { padding: 48px 18% 4px; }
+  .row .discover { min-height: 44px; }
   .section { padding-block: 48px; }
   .layout { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .sidebar { position: static; }

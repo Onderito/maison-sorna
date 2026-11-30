@@ -38,6 +38,7 @@ export default function SiteNavigation({ overlay = false, tone = "auto" }: SiteN
     <header
       ref={headerRef}
       className={styles.header}
+      data-home={pathname === "/"}
       data-docked={scrollState.docked}
       data-surface={surface}
       data-light={light}

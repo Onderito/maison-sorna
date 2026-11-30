@@ -13,6 +13,6 @@ export default function HeroTextReveal({ children }: { children: ReactNode }) {
       if (event.target.matches(":focus-visible")) revealImmediately();
     }}>
     {children}
-    <noscript><style>{`[data-hero-pending] [data-hero-title], [data-hero-pending] [data-hero-copy] { visibility: visible !important; } [data-hero-pending] [data-hero-action] { opacity: 1 !important; }`}</style></noscript>
+    <noscript><style>{`[data-hero-pending] [data-hero-title], [data-hero-pending] [data-hero-copy] { visibility: visible !important; } [data-hero-pending] [data-hero-action] { opacity: 1 !important; } [data-hero-media-reveal] { clip-path: none !important; } [data-hero-rule] { transform: none !important; } [data-hero-commitment] { visibility: visible !important; } body { --hero-nav: 1 !important; }`}</style></noscript>
   </div>;
 }

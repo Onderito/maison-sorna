@@ -2,14 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { getProduct } from "@/app/lib/shopify/products";
 import { getTeaCardEntry, teaEditions } from "../tea-editions";
-import { getTeaCollectionDescription } from "@/app/lib/shopify/tea-description";
+import { getTeaCollectionDescription, getTeaTastingNotes } from "@/app/lib/shopify/tea-description";
 import ProductDialog from "@/components/product-dialog";
 import TeaCardDetails from "./tea-card-details";
 import TeaCollectionStatement from "./tea-collection-statement";
 import TeaCollectionEntrance, { TeaCollectionFilters } from "./tea-collection-entrance";
 import styles from "./tea-collection.module.css";
 
-export default async function TeaCollection() {
+// "page": Infuser collection with sidebar, filters and closing statement.
+// "row": homepage strip, the same cards side by side under a short header.
+export default async function TeaCollection({ variant = "page" }: { variant?: "page" | "row" } = {}) {
   const entries = await Promise.all(teaEditions.map(async (edition) => {
     try {
       return { edition, product: await getProduct(edition.handle), failed: false };
@@ -22,29 +24,15 @@ export default async function TeaCollection() {
     (product ? getTeaCardEntry(product)?.teaType : null) || edition.family,
   ))];
 
-  return (
-    <TeaCollectionEntrance>
-      <div className={styles.layout}>
-      <aside className={styles.sidebar}>
-      <header data-collection-header className={styles.header}>
-        <h2 id="collection-title"><span className={styles.titleMask}><span data-collection-title>À chacun<br />son sommet</span></span></h2>
-        <p data-collection-introduction>Cinq crus à infuser plusieurs fois. À chaque infusion, la feuille révèle de nouvelles nuances.</p>
-      </header>
-      <TeaCollectionFilters families={families} />
-      <nav aria-label="Les cinq crus" className={styles.navigation}>
-        {entries.map(({ edition, product }, index) => (
-          <a key={edition.handle} href={`#collection-${edition.handle}`} data-collection-nav data-tea-family={(product ? getTeaCardEntry(product)?.teaType : null) || edition.family}>
-            <span className={styles.navNumber} aria-hidden="true">{["I", "II", "III", "IV", "V"][index]}</span>
-            <span className={styles.navCopy}>
-              <span>{product?.title ?? edition.title}</span>
-              <span className={styles.navFamily}>{(product ? getTeaCardEntry(product)?.teaType : null) || edition.family}</span>
-            </span>
-            <span className={styles.navArrow} aria-hidden="true">→</span>
-          </a>
-        ))}
-      </nav>
-      </aside>
-      <ul className={styles.collection}>
+  const header = (
+    <header data-collection-header className={`${styles.header} ${variant === "row" ? styles.rowHeader : ""}`}>
+      <h2 id="collection-title"><span className={styles.titleMask}><span data-collection-title>À chacun<br />son sommet</span></span></h2>
+      <p data-collection-introduction>Cinq crus à infuser plusieurs fois. À chaque infusion, la feuille révèle de nouvelles nuances.</p>
+    </header>
+  );
+
+  const cards = (
+    <ul className={`${styles.collection} ${variant === "row" ? styles.row : ""}`}>
         {entries.map(({ edition, product, failed }, index) => {
           const isFavorite = edition.handle === "sourcil-dor";
           const teaEntry = product ? getTeaCardEntry(product) : null;
@@ -59,18 +47,20 @@ export default async function TeaCollection() {
             style: "currency", currency: minimum.currencyCode, maximumFractionDigits: 2, minimumFractionDigits: 0,
           }).format(Number(minimum.amount)) : null;
           const description = getTeaCollectionDescription(teaEntry?.sections ?? []);
+          // Homepage strip: the tasting notes alone, not the editorial description.
+          const notes = variant === "row" ? getTeaTastingNotes(teaEntry?.sections ?? []) : "";
           const contents = <>
             <span className={styles.family}>{teaEntry?.teaType || edition.family}</span>
             <span className={styles.number} aria-hidden="true">{teaEntry?.cuvee ?? ["I", "II", "III", "IV", "V"][index]}</span>
             {isFavorite && <span className={styles.favoriteLabel}>Notre coup de cœur</span>}
             <div className={styles.artwork} data-product-artwork>
-              <Image src={photograph} alt={photographAlt} fill sizes="(min-width: 1200px) 48vw, 100vw" className={styles.botanical} />
+              <Image src={photograph} alt={photographAlt} fill sizes={variant === "row" ? "(min-width: 1200px) 20vw, 80vw" : "(min-width: 1200px) 48vw, 100vw"} className={styles.botanical} />
             </div>
             <div className={styles.copy} data-collection-copy>
               <h3 className={styles.textMask}><span data-collection-reveal>{product?.title ?? edition.title}</span></h3>
-              {description && <p className={`${styles.description} ${styles.textMask}`}><span data-collection-reveal>{description}</span></p>}
+              {(notes || description) && <p className={`${styles.description} ${styles.textMask}`}><span data-collection-reveal>{notes || description}</span></p>}
               <div className={styles.textMask}><div className={styles.bottom} data-collection-reveal>
-                {price && <p className={styles.price}>{available.length ? "À partir de" : "Épuisé ·"} <span>{price}</span></p>}
+                {price && <p className={styles.price}>{variant === "row" ? (available.length ? null : "Épuisé · ") : available.length ? "À partir de " : "Épuisé · "}<span>{price}</span></p>}
                 <span className={styles.discover}>{product ? "Découvrir le cru" : failed ? "Indisponible pour le moment" : "Présentation à venir"}</span>
               </div></div>
             </div>
@@ -85,7 +75,41 @@ export default async function TeaCollection() {
             ) : product ? <Link href={`/produits/${product.handle}`} className={styles.card}>{contents}</Link> : <article className={`${styles.card} ${styles.preview}`}>{contents}</article>}
           </li>;
         })}
-      </ul>
+    </ul>
+  );
+
+  if (variant === "row") {
+    return (
+      <TeaCollectionEntrance className={styles.rowSection}>
+        <div className={styles.rowTop}>
+          {header}
+          <TeaCollectionFilters families={families} />
+        </div>
+        {cards}
+      </TeaCollectionEntrance>
+    );
+  }
+
+  return (
+    <TeaCollectionEntrance>
+      <div className={styles.layout}>
+      <aside className={styles.sidebar}>
+      {header}
+      <TeaCollectionFilters families={families} />
+      <nav aria-label="Les cinq crus" className={styles.navigation}>
+        {entries.map(({ edition, product }, index) => (
+          <a key={edition.handle} href={`#collection-${edition.handle}`} data-collection-nav data-tea-family={(product ? getTeaCardEntry(product)?.teaType : null) || edition.family}>
+            <span className={styles.navNumber} aria-hidden="true">{["I", "II", "III", "IV", "V"][index]}</span>
+            <span className={styles.navCopy}>
+              <span>{product?.title ?? edition.title}</span>
+              <span className={styles.navFamily}>{(product ? getTeaCardEntry(product)?.teaType : null) || edition.family}</span>
+            </span>
+            <span className={styles.navArrow} aria-hidden="true">→</span>
+          </a>
+        ))}
+      </nav>
+      </aside>
+      {cards}
       </div>
       <TeaCollectionStatement className={styles.ending}>
         <p className={styles.statement}>Nous choisissons chaque thé pour ce qu’il a de singulier. Une origine, une récolte, un caractère que les gestes viennent révéler.</p>

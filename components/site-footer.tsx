@@ -14,7 +14,7 @@ export default function SiteFooter() {
             <label htmlFor="footer-email" className={`${styles.heading} uppercase`}>S’inscrire à notre newsletter</label>
             <div className={styles.email}>
               <input id="footer-email" type="email" autoComplete="email" placeholder="Votre adresse email" className="min-w-0 flex-1 bg-transparent px-0.5 placeholder:text-text-on-dark focus:outline-none" />
-              <button type="button" disabled title="L’inscription à la newsletter sera bientôt disponible" aria-label="S’inscrire à la newsletter, bientôt disponible" className="h-full w-[48px] shrink-0 cursor-not-allowed bg-text-on-dark text-xl text-button">→</button>
+              <button type="button" disabled title="L’inscription à la newsletter sera bientôt disponible" aria-label="S’inscrire à la newsletter, bientôt disponible" className="h-full w-[48px] shrink-0 cursor-not-allowed bg-text-on-dark text-xl text-text-on-light">→</button>
             </div>
             <p className={styles.description}>Quelques nouvelles de SÖRNA, lorsque le moment est juste.</p>
           </div>

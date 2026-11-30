@@ -1,14 +1,27 @@
 "use client";
 
 import { useRef } from "react";
+import { CustomEase } from "gsap/CustomEase";
 import { SplitText } from "gsap/SplitText";
 import { gsap, useGSAP } from "./gsap";
 import { ScrollTrigger } from "./scroll-trigger";
 import { appendEditorialTextReveal } from "./create-editorial-text-reveal";
 
-gsap.registerPlugin(SplitText);
+gsap.registerPlugin(SplitText, CustomEase);
 
 type AfterPageReveal = (callback: () => void) => () => void;
+
+/** Homepage-only pieces of the entrance: the image, the commitments band and the nav. */
+function getHomeIntro(section: HTMLElement) {
+  const media = section.querySelector<HTMLElement>("[data-hero-media-reveal]");
+  if (!media) return null;
+  const inner = media.firstElementChild instanceof HTMLElement ? media.firstElementChild : null;
+  // The nav itself mounts later (portal); it reads --hero-nav from <body>.
+  const nav = document.body;
+  const rule = section.querySelector<HTMLElement>("[data-hero-rule]");
+  const commitments = Array.from(section.querySelectorAll<HTMLElement>("[data-hero-commitment]"));
+  return { media, inner, nav, rule, commitments, all: [media, inner, rule, ...commitments].filter(Boolean) as HTMLElement[] };
+}
 
 export function useHeroTextReveal(afterPageReveal?: AfterPageReveal) {
   const contentRef = useRef<HTMLDivElement>(null);
@@ -36,7 +49,18 @@ export function useHeroTextReveal(afterPageReveal?: AfterPageReveal) {
       const actions = Array.from(content.querySelectorAll<HTMLElement>("[data-hero-action]"));
       const fixedTitle = title.querySelector<HTMLElement>("[data-hero-title-line]");
       const fixedCopy = copy?.querySelector<HTMLElement>("[data-hero-copy-line]");
-      const fixedLines = fixedTitle && fixedCopy ? [fixedTitle, fixedCopy] : [];
+      // The title can keep its fixed mask while a longer copy is split into
+      // masked lines so each word rises on its own.
+      const fixedLines = fixedTitle ? [fixedTitle, ...(fixedCopy ? [fixedCopy] : [])] : [];
+      // Letter-by-letter title: the mask is cut to the glyphs' real height, so
+      // each letter travels exactly that distance and the stagger stays even.
+      const titleLetters = Array.from(fixedTitle?.querySelectorAll<HTMLElement>("[data-hero-letter]") ?? []);
+      const titleMask = titleLetters.length ? fixedTitle?.parentElement ?? null : null;
+      const letterPieces = titleMask ? [titleMask, ...titleLetters] : [];
+      const intro = getHomeIntro(section);
+      // CTAs wrapped in a mask rise like the text instead of fading in.
+      const maskedActions = actions.filter(action => action.parentElement?.hasAttribute("data-hero-mask"));
+      const fadedActions = actions.filter(action => !maskedActions.includes(action));
       let trigger: ScrollTrigger | undefined;
       let cancelStart: (() => void) | undefined;
       let frame = 0;
@@ -55,39 +79,94 @@ export function useHeroTextReveal(afterPageReveal?: AfterPageReveal) {
         if (started.current) {
           // A font or width change settles the composition being read.
           finishRef.current = null;
-          gsap.set([...fixedLines, ...actions], { clearProps: "opacity,transform" });
+          gsap.set([...fixedLines, ...letterPieces, ...actions], { clearProps: "opacity,transform" });
+          if (intro) {
+            gsap.set(intro.all, { clearProps: "clipPath,opacity,visibility,transform" });
+            intro.nav.style.removeProperty("--hero-nav");
+          }
           return;
         }
 
-        const titleLines = fixedTitle && fixedCopy ? [fixedTitle] : self.lines.filter(line => title.contains(line));
+        const titleLines = fixedTitle ? [fixedTitle] : self.lines.filter(line => title.contains(line));
         // The homepage's fixed masks include accent space. Move the whole
         // line beyond that space so no dots or letter fragments peek out.
-        gsap.set(titleLines, { yPercent: fixedLines.length ? 150 : 115 });
+        if (titleMask) {
+          gsap.set(titleMask, { opacity: 0 });
+          gsap.set(titleLetters, { y: () => titleMask.offsetHeight });
+        } else {
+          gsap.set(titleLines, { yPercent: fixedLines.length ? 150 : 115 });
+        }
         if (fixedTitle && fixedCopy) gsap.set(fixedCopy, { yPercent: 150 });
-        gsap.set(actions, { opacity: 0, y: 8 });
+        gsap.set(fadedActions, { opacity: 0, y: 8 });
+        gsap.set(maskedActions, { yPercent: 130 });
+        if (intro) {
+          gsap.set(intro.media, { clipPath: "inset(50% 50% 50% 50%)" });
+          if (intro.inner) gsap.set(intro.inner, { scale: 1.3 });
+          gsap.set(intro.nav, { "--hero-nav": 0 });
+          if (intro.rule) gsap.set(intro.rule, { scaleX: 0 });
+          gsap.set(intro.commitments, { yPercent: 220, visibility: "visible" });
+        }
+        // Homepage: the horizon opens first, then the text follows in its wake.
+        const timing = intro
+          ? { titre: 1.15, sousTitre: 1.4, invitation: 1.6, cadre: 1.8, duration: 1, ease: "expo.out" }
+          : { titre: 0.14, sousTitre: 0.44, invitation: 0.68, cadre: 0, duration: 0.8, ease: "power2.out" };
         const entrance = gsap.timeline({
           paused: true,
           defaults: { ease: "power2.out" },
           onStart: () => { started.current = true; },
           onComplete: () => {
             // Keep measured line masks to preserve the centered composition.
-            gsap.set([...fixedLines, ...self.lines, ...self.words, ...actions], { clearProps: "transform,opacity" });
+            gsap.set([...fixedLines, ...letterPieces, ...self.lines, ...self.words, ...actions], { clearProps: "transform,opacity" });
+            if (intro) {
+              gsap.set(intro.all, { clearProps: "clipPath,opacity,visibility,transform" });
+              intro.nav.style.removeProperty("--hero-nav");
+            }
           },
         })
-          .addLabel("titre", 0.14)
-          .to(titleLines, { yPercent: 0, duration: 0.8, stagger: 0.08 }, "titre")
-          .addLabel("sous-titre", 0.44)
-          .addLabel("invitation", 0.68);
+          .addLabel("titre", timing.titre);
+
+        if (titleMask) {
+          // Opacity on the whole word, stagger on movement only.
+          entrance
+            .to(titleMask, { opacity: 1, duration: 0.6, ease: "power1.out" }, "titre")
+            .to(titleLetters, { y: 0, duration: 1.2, ease: "expo.out", stagger: 0.05 }, "titre");
+        } else {
+          entrance.to(titleLines, { yPercent: 0, duration: timing.duration, ease: timing.ease, stagger: 0.08 }, "titre");
+        }
+
+        entrance
+          .addLabel("sous-titre", timing.sousTitre)
+          .addLabel("invitation", timing.invitation);
+
+        if (intro) {
+          const horizon = CustomEase.create("", "0.77,0,0.175,1");
+          // A hairline is drawn across the middle, then the landscape opens from it.
+          entrance
+            // Explicit from values: browsers shorten computed insets, which would
+            // pair the wrong numbers and open the image unevenly.
+            .fromTo(intro.media, { clipPath: "inset(50% 50% 50% 50%)" },
+              { clipPath: "inset(49.8% 0% 49.8% 0%)", duration: 0.6, ease: "power3.inOut" }, 0)
+            .fromTo(intro.media, { clipPath: "inset(49.8% 0% 49.8% 0%)" },
+              { clipPath: "inset(0% 0% 0% 0%)", duration: 1.05, ease: horizon, immediateRender: false }, 0.55);
+          if (intro.inner) entrance.to(intro.inner, { scale: 1, duration: 1.6, ease: "expo.out" }, 0.55);
+          entrance.addLabel("cadre", timing.cadre);
+          entrance.to(intro.nav, { "--hero-nav": 1, duration: 0.9, ease: "expo.out" }, "cadre");
+          if (intro.rule) entrance.to(intro.rule, { scaleX: 1, duration: 1, ease: horizon }, "cadre");
+          entrance.to(intro.commitments, { yPercent: 0, duration: 0.9, ease: "expo.out", stagger: 0.06 }, "cadre+=0.1");
+        }
 
         if (fixedTitle && fixedCopy) {
-          entrance.to(fixedCopy, { yPercent: 0, duration: 0.8 }, "sous-titre");
+          entrance.to(fixedCopy, { yPercent: 0, duration: timing.duration, ease: timing.ease }, "sous-titre");
         } else if (copy) {
           entrance.add(appendEditorialTextReveal(gsap.timeline(),
             self.lines.filter(line => copy.contains(line)),
             self.words.filter(word => copy.contains(word))), "sous-titre");
         }
-        if (actions.length) entrance.to(actions, {
+        if (fadedActions.length) entrance.to(fadedActions, {
           opacity: 1, y: 0, duration: 0.25, stagger: 0.06,
+        }, "invitation");
+        if (maskedActions.length) entrance.to(maskedActions, {
+          yPercent: 0, duration: timing.duration, ease: timing.ease, stagger: 0.06,
         }, "invitation");
 
         const finish = () => {
@@ -128,7 +207,7 @@ export function useHeroTextReveal(afterPageReveal?: AfterPageReveal) {
       };
       let active = true;
       let split: SplitText | undefined;
-      if (fixedLines.length) {
+      if (fixedTitle && (fixedCopy || !copy)) {
         // Keep the homepage's React markup intact. Its single-word title and
         // short copy need no splitting or responsive reconstruction.
         const prepare = () => {
@@ -137,7 +216,7 @@ export function useHeroTextReveal(afterPageReveal?: AfterPageReveal) {
         if (document.fonts.status === "loading") void document.fonts.ready.then(prepare);
         else prepare();
       } else {
-        split = SplitText.create([title, ...(copy ? [copy] : [])], {
+        split = SplitText.create(fixedTitle ? [copy as HTMLElement] : [title, ...(copy ? [copy] : [])], {
           type: "lines,words", mask: "lines", autoSplit: true, deepSlice: true, aria: "none",
           linesClass: "hero-text-line", wordsClass: "hero-text-word",
           onRevert: stopObserving,

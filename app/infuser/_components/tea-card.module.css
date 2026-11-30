@@ -159,7 +159,7 @@
   .formatButton, .addButton, .disclosureMark { transition: none; }
   .formatButton:active:not(:disabled), .addButton:active:not(:disabled) { transform: none; }
 }
-.addButton:focus-visible { outline: 2px solid var(--button); outline-offset: 3px; }
+.addButton:focus-visible { outline: 2px solid var(--text-on-light); outline-offset: 3px; }
 .feedback {
   position: absolute;
   z-index: 2;

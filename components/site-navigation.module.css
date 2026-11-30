@@ -33,14 +33,18 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  width: calc(100% - 32px);
-  max-width: 1569px;
+  width: calc(100% - 40px);
   min-height: 80px;
   margin-inline: auto;
   padding-block: 16px;
   transform: translateY(clamp(16px, 3vh, 40px));
 }
 .header[data-docked="true"] .bar { transform: translateY(0); }
+.header[data-home="true"][data-docked="false"] .bar {
+  width: calc(100% - 64px);
+  min-height: 44px;
+  padding-block: 0;
+}
 
 .logo {
   display: flex;
@@ -60,6 +64,9 @@
   background: currentColor;
   mask: url("/logos/sorna-beige.png") center / contain no-repeat;
 }
+
+/* The homepage bar is slimmer (44px); keep the mark's proportions inside it. */
+.header[data-home="true"] .logoMark { width: 18px; height: 40px; }
 
 .primary { display: none; }
 .submenuGroup { position: relative; }
@@ -193,9 +200,9 @@
 .spacer { height: 112px; flex-shrink: 0; }
 
 @media (min-width: 1200px) {
-  .bar { width: 90.8%; gap: 16px; min-height: 88px; }
+  .bar { gap: 16px; min-height: 88px; }
   .logo { font-size: 18px; }
-  .actions { display: flex; gap: 16px; }
+  .actions { display: flex; gap: 4px; }
   .mobileControls { display: none; }
   .language { font-size: 16px; }
   .cart, .mobileCart { font-size: 14px; line-height: 20px; }
@@ -219,6 +226,10 @@
     transition: opacity 160ms ease;
   }
   .spacer { height: 128px; }
+}
+
+@media (min-width: 768px) {
+  .header[data-home="true"][data-docked="false"] .bar { width: calc(100% - 80px); }
 }
 
 @media (hover: hover) and (pointer: fine) {

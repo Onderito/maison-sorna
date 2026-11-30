@@ -1,40 +1,74 @@
-.title, .copy { display: flex; flex-direction: column; }
-.textMask { display: block; overflow: clip; padding-block: .18em; margin-block: -.18em; }
-.textLine { display: block; }
 
-.introduction {
+.hero {
+  position: relative;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  max-width: 32em;
-  font-size: 16px;
-  line-height: 1.5;
+  height: 100svh;
+  padding: 20px;
+  background: var(--paper-background);
+  color: rgb(64 32 12 / 80%);
 }
-
-.cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 12px 20px;
-  background: #838d76;
-  color: var(--text-on-dark);
-  font-size: 14px;
-  transition: opacity 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1));
-}
-
+.media { position: relative; flex: 1 1 59%; min-height: 0; overflow: hidden; }
+.media > div { width: 100%; height: 100%; }
+.media video { object-fit: cover; }
+.content { display: flex; flex: 0 0 auto; align-items: flex-end; justify-content: space-between; gap: 32px; margin-top: 64px; margin-bottom: clamp(24px, 4vh, 48px); }
+.title { font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: clamp(72px, 11.57vw, 200px); line-height: .9; letter-spacing: -.05em; font-weight: 400; }
+.textMask { display: block; overflow: clip; padding-block: .18em; margin-block: -.18em; }
+.textLine { display: block; }
+/* Cut to the glyphs (Ö tréma to baseline, measured in Cormorant: -0.031em to
+   0.783em of the 0.9em line) plus 0.06em of air; margins keep the line box. */
+.letterMask { display: block; overflow: clip; height: .934em; padding-top: .091em; margin-top: -.091em; margin-bottom: .057em; }
+.letter { display: inline-block; }
+.introduction { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: min(465px, 40%); font-size: 20px; line-height: 1.35; letter-spacing: -.02em; }
+.cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 20px; background: #838d76; color: #e9e2d6; font-size: 16px; transition: opacity 200ms ease; }
+/* Mask for the CTA; the padding keeps room for the focus outline. */
+.ctaMask { display: block; overflow: clip; padding: 8px; margin: -8px; }
 .cta:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
-
-@media (min-width: 768px) {
-  .introduction { gap: var(--space-4); font-size: 18px; }
-  .cta { font-size: 16px; }
+.commitments { position: relative; overflow: clip; padding: 18px 0 clamp(4px, 1.2vh, 12px); color: rgb(64 32 12 / 62%); font-size: 12px; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; }
+.commitmentsTrack { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 24px; margin: 0; padding: 0; list-style: none; }
+.commitmentsTrack li:nth-child(2) { text-align: center; }
+.commitmentsTrack li:nth-child(3) { text-align: right; }
+.commitmentsClone { display: none; }
+.commitmentsRule { position: absolute; inset: 0 0 auto; height: 1px; background: rgb(64 32 12 / 18%); transform-origin: left center; }
+/* Entrance start state while the hero waits for fonts and the page reveal. */
+@media (prefers-reduced-motion: no-preference) {
+  .hero:has([data-hero-pending]) .media { clip-path: inset(50% 50% 50% 50%); }
+  .hero:has([data-hero-pending]) .commitmentsRule { transform: scaleX(0); }
+  .hero:has([data-hero-pending]) .commitments li { visibility: hidden; }
+  :global(body):has(.hero [data-hero-pending]) { --hero-nav: 0; }
 }
-
-@media (hover: hover) and (pointer: fine) {
-  .cta:hover { opacity: 0.7; }
+/* The nav is portalled after hydration, so the entrance drives it through a
+   variable on <body> (0 = hidden above, 1 = in place) rather than the node. */
+:global(body):has(.hero) :global(header[data-home="true"]) {
+  opacity: var(--hero-nav, 1);
+  transform: translateY(calc((1 - var(--hero-nav, 1)) * -24px));
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .cta { transition: none; }
+@keyframes commitmentsMarquee { to { transform: translateX(-100%); } }
+@media (hover: hover) and (pointer: fine) { .cta:hover { opacity: .7; } }
+@media (max-width: 767px) {
+  .hero { padding: 12px; }
+  .media { flex-basis: 45%; }
+  .content { flex: 1 1 auto; flex-direction: column; justify-content: center; align-items: center; gap: 14px; margin: 0; padding-block: 24px; text-align: center; }
+  .title { font-size: clamp(64px, 19vw, 110px); }
+  .introduction { align-items: center; width: 100%; max-width: 34ch; gap: 28px; font-size: 15px; }
+  .cta { min-height: 44px; font-size: 14px; }
+  /* Mobile: same hairline band as desktop, scrolling on a loop. */
+  .commitments {
+    display: flex;
+    overflow: hidden;
+    padding: 14px 0 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
+  }
+  .commitmentsTrack { display: flex; flex: 0 0 auto; gap: 0; animation: commitmentsMarquee 18s linear infinite; }
+  .commitmentsClone { display: flex; }
+  .commitmentsTrack li:nth-child(n) { display: flex; align-items: center; text-align: left; }
+  .commitmentsTrack li::after { content: ""; width: 3px; height: 3px; margin-inline: 20px; border-radius: 50%; background: #838d76; }
 }
+@media (max-width: 767px) and (prefers-reduced-motion: reduce) {
+  .commitments { overflow-x: auto; mask-image: none; }
+  .commitmentsTrack { animation: none; }
+  .commitmentsClone { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .cta { transition: none; } }

@@ -39,7 +39,7 @@
 .notice button, .notice a { display: inline-flex; min-height: 44px; align-items: center; margin-right: 20px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .loading { font-size: 14px; }
 .unavailable { margin-top: 8px; font-size: 12px; line-height: 1.5; }
-.sheet :is(button,a):focus-visible { outline: 2px solid var(--button); outline-offset: 3px; }
+.sheet :is(button,a):focus-visible { outline: 2px solid var(--text-on-light); outline-offset: 3px; }
 .sheet button:disabled, .checkout[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; }
 .checkout:active { transform: scale(0.96); }
 @media (max-width: 599px) { .sheet { width: 96%; padding: 24px 20px 16px; } .header { padding-bottom: 20px; } .header h2 { font-size: 32px; } .line { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; } .thumbnail { height: 112px; } .lineCopy h3 { font-size: 25px; } .contents { padding-block: 24px; } .footer { padding-top: 16px; } }

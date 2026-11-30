@@ -30,14 +30,17 @@ export function useSiteNavigation(overlay: boolean, pathname: string, hydrated: 
     const update = contextSafe((immediate = false) => {
       const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
       const y = Math.min(maxY, Math.max(0, window.scrollY));
-      const docked = !overlay || y > 48;
-      const surface = pathname !== "/panier" && (overlay ? y >= Math.max(48, window.innerHeight - 88) : y > 48);
+      const homeMedia = pathname === "/" ? document.querySelector<HTMLElement>("[data-home-hero-media]") : null;
+      const overlayEnd = homeMedia ? homeMedia.getBoundingClientRect().bottom + y : window.innerHeight;
+      const surface = pathname !== "/panier" && (overlay ? y >= Math.max(48, overlayEnd - 88) : y > 48);
+      const docked = !overlay || (homeMedia ? surface : y > 48);
       const next = { docked, surface };
       const duration = !previousState || immediate || reduced.matches ? 0 : 0.3;
       const options = { duration, ease, overwrite: "auto" as const };
 
       if (!previousState || previousState.docked !== docked || immediate) {
-        gsap.to(bar, { y: docked ? 0 : Math.min(40, Math.max(16, window.innerHeight * 0.03)), ...options });
+        const homeOffset = window.matchMedia("(max-width: 767px)").matches ? 32 : 40;
+        gsap.to(bar, { y: docked ? 0 : pathname === "/" ? homeOffset : Math.min(40, Math.max(16, window.innerHeight * 0.03)), ...options });
       }
       if (!previousState || previousState.surface !== surface || immediate) {
         gsap.to(surfaceElement, { opacity: surface ? 1 : 0, y: surface ? 0 : -8, ...options });
