@@ -44,7 +44,8 @@
 .statementSignature { margin-top: 24px; font-size: 12px; letter-spacing: 0.12em; }
 /* Homepage strip: the five cards side by side, same card design scaled down. */
 /* Homepage rhythm: 96px between sections. */
-.section.rowSection { padding-top: 96px; padding-bottom: 0; }
+/* Full-screen like the hero and the finder: content centred, 96px minimum. */
+.section.rowSection { display: flex; flex-direction: column; justify-content: center; min-height: 100svh; padding-block: 96px; }
 /* Homepage titles share the hero title's colour. */
 .rowSection .header h2 { color: rgb(64 32 12 / 80%); }
 .rowTop { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px 48px; margin-bottom: 40px; }
@@ -84,6 +85,7 @@
   .collection.row > li { flex: 0 0 min(320px, 78vw); scroll-snap-align: start; }
   .rowTop { flex-direction: column; align-items: center; }
   .rowTop .filters { justify-content: center; }
+  .section.rowSection { padding-block: 32px; }
   .row .copy h3 { font-size: 24px; }
   .row .artwork { aspect-ratio: 1.15; }
   .row .botanical { padding: 48px 18% 4px; }

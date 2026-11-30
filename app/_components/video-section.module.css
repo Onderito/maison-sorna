@@ -1,0 +1,2 @@
+.section { position: relative; height: 100svh; overflow: hidden; background: var(--text-on-light); }
+.media { object-fit: cover; }

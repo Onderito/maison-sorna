@@ -1,0 +1,101 @@
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--text-on-light);
+  font-size: 16px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-color: rgb(64 32 12 / 35%);
+  cursor: pointer;
+  transition: text-decoration-color 200ms ease;
+}
+.trigger:focus-visible { outline: 2px solid var(--text-on-light); outline-offset: 4px; }
+
+.sheet { width: min(520px, 100%); }
+
+/* The progress line replaces the drawer header's rule, so only one line shows. */
+.sheet > header { border-bottom: 0; }
+/* Close button sits outside the flow so the centred title is centred on the drawer, not beside the ×. */
+.sheet > header { justify-content: center; }
+.sheet > header > div { padding-inline: 48px; }
+/* Square close button flush in the drawer's top-right corner, outlined on its open sides. */
+.sheet > header > button {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 56px;
+  height: 56px;
+  border-left: 1px solid rgb(64 32 12 / 22%);
+  border-bottom: 1px solid rgb(64 32 12 / 22%);
+  transition: background-color 200ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sheet > header > button:hover { background: rgb(64 32 12 / 6%); }
+}
+.progress { height: 1px; background: rgb(64 32 12 / 18%); }
+.progress span { display: block; height: 100%; background: var(--button); transform-origin: left center; transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1); }
+
+.body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-block: 32px 8px; }
+.step { display: flex; flex-direction: column; min-width: 0; }
+
+.count { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(64 32 12 / 70%); }
+.question { margin-top: 16px; font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: 40px; font-weight: 400; line-height: 1.1; }
+
+.answers { display: flex; flex-direction: column; gap: 12px; margin: 32px 0 0; padding: 0; list-style: none; }
+.answer {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 20px;
+  border: 1px solid rgb(64 32 12 / 22%);
+  color: var(--text-on-light);
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+.answer[aria-pressed="true"] { border-color: var(--button); background: rgb(131 141 118 / 12%); }
+.answer:focus-visible, .cta:focus-visible, .back:focus-visible, .alternative button:focus-visible { outline: 2px solid var(--text-on-light); outline-offset: 3px; }
+
+.back { align-self: flex-start; min-height: 44px; margin-top: 24px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+.photo { position: relative; aspect-ratio: 1.4; margin-top: 16px; background: var(--background); }
+.image { object-fit: contain; padding: 24px 22%; }
+.family { margin-top: 24px; font-size: 14px; color: rgb(64 32 12 / 75%); }
+.title { margin-top: 8px; font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: 40px; font-weight: 400; line-height: 1.1; text-transform: uppercase; }
+.notes { margin-top: 12px; font-size: 16px; line-height: 1.5; color: rgb(64 32 12 / 80%); }
+.price { margin-top: 16px; font-size: 18px; font-variant-numeric: tabular-nums; }
+
+.actions { display: flex; flex-direction: column; margin-top: 24px; }
+.actions > .answerMask { display: block; }
+.cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 14px 18px; background: var(--button); color: var(--text-on-dark); font-size: 16px; cursor: pointer; }
+.alternative { margin-top: 16px; font-size: 14px; color: rgb(64 32 12 / 80%); }
+.alternative button { min-height: 44px; color: var(--text-on-light); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+
+/* Masked entrance: each line rises from below its mask (site signature). */
+.mask { display: block; overflow: clip; padding-block: 0.18em; margin-block: -0.18em; }
+.answerMask { overflow: clip; padding: 8px; margin: -8px; }
+.rise, .riseButton { animation: finderRise 900ms cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(var(--i, 0) * 60ms + 120ms); }
+.rise { display: block; }
+.riseButton { --rise-from: 130%; }
+@keyframes finderRise { from { transform: translateY(var(--rise-from, 150%)); } }
+
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover { text-decoration-color: currentColor; }
+  .answer:hover { border-color: rgb(64 32 12 / 55%); }
+  .cta:hover { opacity: 0.85; }
+}
+
+@media (max-width: 767px) {
+  .question, .title { font-size: 32px; }
+  .answers { margin-top: 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .riseButton { animation: none; }
+  .trigger, .answer, .progress span { transition: none; }
+}

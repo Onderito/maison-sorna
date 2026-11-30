@@ -54,9 +54,14 @@ export function HeroSection({
             <p data-hero-copy className={styles.copy}>
               Des crus botaniques aux futurs soins, SÖRNA cultive une même exigence, révéler la richesse de la matière, sans artifice.
             </p>
-            <span className={styles.ctaMask} data-hero-mask>
-              <TransitionLink href="/infuser/les-cinq-crus" className={styles.cta} data-hero-action>Découvrir les crus</TransitionLink>
-            </span>
+            <div className={styles.actions}>
+              <span className={styles.ctaMask} data-hero-mask>
+                <TransitionLink href="/infuser/les-cinq-crus" className={styles.cta} data-hero-action>Découvrir les crus</TransitionLink>
+              </span>
+              <span className={styles.ctaMask} data-hero-mask>
+                <TransitionLink href="/ressentir" className={styles.secondary} data-hero-action>Notre histoire</TransitionLink>
+              </span>
+            </div>
           </div>
         </div>
       </HeroTextReveal>

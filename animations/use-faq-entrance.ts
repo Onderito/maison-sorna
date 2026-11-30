@@ -29,15 +29,14 @@ export function useFaqEntrance() {
       }
       const title = section.querySelector("[data-faq-title]");
       const introduction = section.querySelector("[data-faq-introduction]");
-      const photograph = section.querySelector("[data-faq-photograph]");
       const items = Array.from(section.querySelectorAll("[data-faq-item]"));
       const contact = section.querySelector("[data-faq-contact]");
-      if (!title || !introduction || !photograph || !items.length || !contact) {
+      if (!title || !introduction || !items.length || !contact) {
         delete section.dataset.faqPending;
         return;
       }
-      const targets = [title, introduction, photograph, ...items, contact];
-      gsap.set([photograph, ...items, contact], { autoAlpha: 0, y: 8 });
+      const targets = [title, introduction, ...items, contact];
+      gsap.set([...items, contact], { autoAlpha: 0, y: 8 });
       let started = false;
       const split = SplitText.create([title, introduction], {
         type: "lines,words", mask: "lines", autoSplit: true, deepSlice: true, aria: "none",
@@ -75,11 +74,9 @@ export function useFaqEntrance() {
             .add(titleReveal, "titre")
             .addLabel("description", 0.18)
             .add(copyReveal, "description")
-            .addLabel("image", 0.38)
-            .to(photograph, { duration: 0.3 }, "image")
-            .addLabel("questions", 0.58)
+            .addLabel("questions", 0.38)
             .to(items, { duration: 0.25, stagger: 0.055 }, "questions")
-            .addLabel("contact", 0.95)
+            .addLabel("contact", 0.75)
             .to(contact, { duration: 0.2 }, "contact");
           entrance.current = timeline;
           // The measured line masks now hide the text until its own phase.

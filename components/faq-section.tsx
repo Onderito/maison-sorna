@@ -1,4 +1,3 @@
-import Image from "next/image";
 import FaqAccordion from "./faq-accordion";
 import FaqEntrance from "./faq-entrance";
 import styles from "./faq-section.module.css";
@@ -41,24 +40,12 @@ export default function FaqSection() {
         </p>
       </header>
       <div className={styles.content}>
-        <div data-faq-photograph className={`${styles.photograph} image-grain`}>
-          <Image
-            src="/figma/faq/tea-leaves.webp"
-            alt="Jeunes feuilles de thé couvertes de rosée."
-            fill
-            sizes="(max-width: 767px) 100vw, 50vw"
-            className={styles.image}
-          />
-        </div>
         <div className={styles.responses}>
           <FaqAccordion questions={questions} />
-          <a
-            href="mailto:contact@sorna.fr"
-            data-faq-contact
-            className={styles.contact}
-          >
-            Une autre question ? Écrivez-nous.
-          </a>
+          <div data-faq-contact className={styles.contact}>
+            <p>Une autre question ?</p>
+            <a href="mailto:contact@sorna.fr" className={styles.contactButton}>Écrivez-nous</a>
+          </div>
         </div>
       </div>
     </FaqEntrance>

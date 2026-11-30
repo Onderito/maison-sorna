@@ -4,15 +4,16 @@
   z-index: 1;
   display: flex;
   flex-direction: column;
+  /* Top-anchored: opening an answer only grows the list downward, the title never moves. */
   min-height: 100svh;
   /* 96px between homepage sections. */
-  padding: 96px var(--layout-margin) 1.433svh;
+  padding: 96px var(--layout-margin);
   color: var(--text-on-light);
 }
 
 .header {
   flex: none;
-  margin-bottom: 4.387svh;
+  margin-bottom: 40px; /* Same rhythm as « À chacun son sommet ». */
   text-align: center;
 }
 
@@ -28,50 +29,43 @@
 }
 
 .introduction {
-  margin-top: 2.865svh;
+  margin-top: 24px;
   font-family: var(--font-manrope), Arial, sans-serif;
   font-size: 18px;
   line-height: 1.5;
   color: rgb(64 32 12 / 80%);
 }
 
+/* One centred column of questions; no photograph. */
 .content {
-  display: grid;
-  flex: 1;
-  min-height: 560px;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--layout-gutter);
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
 }
-
-.photograph { position: relative; min-height: 0; overflow: hidden; }
-.image { object-fit: cover; }
 
 .responses {
   display: flex;
   min-height: 0;
   flex-direction: column;
-  gap: 3.044svh;
-  padding-bottom: 0.269svh;
+  gap: 24px;
 }
 
 .accordion {
   position: relative;
   display: flex;
-  flex: 1;
-  min-height: 0;
   flex-direction: column;
-  border-bottom: 1px solid rgb(64 32 12 / 30%);
+  gap: 8px;
 }
 
 .item {
   position: relative;
   display: flex;
-  flex: 1 0 auto;
-  min-height: 0;
   flex-direction: column;
   justify-content: center;
-  padding-block: 16px;
-  border-top: 1px solid rgb(64 32 12 / 30%);
+  padding: 20px 24px;
+  /* Same ground and outline as the crus cards. */
+  border: 1px solid rgb(64 32 12 / 20%);
+  background: var(--background);
 }
 
 .highlight {
@@ -85,6 +79,8 @@
 
 .item:has(.question:focus-visible) .highlight,
 .item:has(.question:active) .highlight { opacity: 1; }
+
+.heading { font: inherit; }
 
 @media (hover: hover) and (pointer: fine) {
   .item:hover .highlight { opacity: 0.7; }
@@ -108,7 +104,6 @@
   overflow-wrap: anywhere;
 }
 
-.question::-webkit-details-marker { display: none; }
 .question > span:first-child { min-width: 0; }
 
 /* Extend the native disclosure target across the whole FAQ item. */
@@ -150,93 +145,98 @@
   transition: transform 160ms var(--faq-ease-out), opacity 120ms var(--faq-ease-out);
 }
 
-.item[open] .indicatorVertical { transform: rotate(0deg); opacity: 0; }
+.item[data-open] .indicatorVertical { transform: rotate(0deg); opacity: 0; }
 
+/* Height eases between 0 and auto through the grid-rows technique. */
 .answer {
-  flex: none;
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow-wrap: anywhere;
+  transition: grid-template-rows 300ms var(--faq-ease-out);
 }
-
-.answer { overflow-wrap: anywhere; }
+.item[data-open] .answer { grid-template-rows: 1fr; }
+.answerInner { min-height: 0; overflow: hidden; }
 
 .answerContent {
   padding-top: 12px;
   padding-right: 32px;
-  font-size: 18px;
+  font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
   color: var(--text-on-light);
   text-wrap: pretty;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition: opacity 150ms ease-out, transform 300ms var(--faq-ease-out);
+}
+/* Text fades in a beat after the height starts opening, and out at once when closing. */
+.item[data-open] .answerContent {
   opacity: 1;
-  transform: translateY(0);
-  transition: opacity 160ms var(--faq-ease-out), transform 160ms var(--faq-ease-out);
+  transform: none;
+  transition: opacity 220ms ease-out 80ms, transform 300ms var(--faq-ease-out);
 }
-
-/* Flow updates once; only the newly displayed answer text animates. */
-@starting-style {
-  .item[open] .answerContent {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-}
-
-.accordion[data-instant] .answerContent,
-.accordion[data-instant] .indicatorVertical { transition: none; }
 
 .answer p { max-width: 33em; }
 
+/* Its own group below the questions: a quiet line and a soft button. */
 .contact {
   display: flex;
-  flex: none;
-  min-height: 44px;
-  height: 4.655svh;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px; /* + the 24px list gap = 64px */
+  font-size: 16px;
+  line-height: 1.4;
+  color: rgb(64 32 12 / 70%);
+  text-align: center;
+}
+.contactButton {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 10px;
+  min-height: 48px;
+  padding: 10px 28px;
   background: var(--button);
   color: #f5f2eb;
   font-size: 16px;
-  font-weight: 300;
-  line-height: 1.375;
+  transition: opacity 200ms ease;
+}
+.contactButton:focus-visible { outline: 2px solid var(--text-on-light); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .contactButton:hover { opacity: 0.85; }
 }
 
 @media (max-width: 767px) {
-  .section { padding: 96px var(--layout-margin) 12px; }
-  .header { margin-bottom: 16px; }
+  .section { padding: 96px var(--layout-margin); }
   .title { line-height: 1.1; text-wrap: balance; }
-  .introduction { max-width: 360px; margin: 10px auto 0; font-family: var(--font-manrope), Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+  .introduction { max-width: 360px; margin: 24px auto 0; font-family: var(--font-manrope), Arial, sans-serif; font-size: 16px; line-height: 1.5; }
   .lineBreak { display: none; }
-  .content { min-height: 0; grid-template-columns: minmax(0, 1fr); grid-template-rows: clamp(200px, 28svh, 320px) auto; gap: 24px; }
-  .image { object-position: center 58%; }
   .responses { gap: 16px; padding-bottom: 0; }
-  .item { padding-block: 12px; }
+  .contact { margin-top: 48px; } /* + 16px gap = 64px */
+  .item { padding: 16px 18px; }
   .question { font-size: 16px; }
-  .answerContent { padding-top: 8px; padding-right: 24px; font-size: 16px; }
-  .contact { height: 44px; }
+  .answerContent { padding-top: 8px; padding-right: 24px; font-size: 14px; }
 }
 
 @media (max-width: 767px) and (max-height: 740px) {
-  .section { padding-bottom: 8px; }
-  .header { margin-bottom: 12px; }
   .responses { gap: 12px; }
+  .contact { margin-top: 52px; }
 }
 
 /* Allow extra space when zoom or a short landscape viewport requires it. */
 @media (max-height: 600px) {
   .section { height: auto; min-height: 100svh; }
-  .content { flex: auto; min-height: 440px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .answerContent, .indicatorVertical { transition: opacity 120ms var(--faq-ease-out); }
-  .answerContent { transform: none; }
-  @starting-style {
-    .item[open] .answerContent { transform: none; }
-  }
+  .answer { transition: none; }
+  .answerContent, .item[data-open] .answerContent { transform: none; transition: opacity 120ms ease-out; }
+  .indicatorVertical { transition: opacity 120ms var(--faq-ease-out); }
 }
 
 /* Avoid a visible-then-hidden frame before the GSAP layout effect runs. */
 @media (prefers-reduced-motion: no-preference) {
-  .section[data-faq-pending] :is([data-faq-title], [data-faq-introduction], [data-faq-photograph], [data-faq-item], [data-faq-contact]) {
+  .section[data-faq-pending] :is([data-faq-title], [data-faq-introduction], [data-faq-item], [data-faq-contact]) {
     visibility: hidden;
   }
 }

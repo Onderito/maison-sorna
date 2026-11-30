@@ -89,12 +89,12 @@ it("uses ordered overlapping starts instead of waiting for each passage to finis
   harness.setup?.();
   expect(harness.timeline).toHaveBeenCalledTimes(3);
   expect(harness.targets).toEqual([
-    "text-1", "text-2", "[data-faq-photograph]",
+    "text-1", "text-2",
     ["question-1", "question-2"], "[data-faq-contact]",
   ]);
   expect(harness.labels).toEqual([
-    ["titre", 0], ["description", 0.18], ["image", 0.38],
-    ["questions", 0.58], ["contact", 0.95],
+    ["titre", 0], ["description", 0.18],
+    ["questions", 0.38], ["contact", 0.75],
   ]);
   expect(harness.play).not.toHaveBeenCalled();
 });

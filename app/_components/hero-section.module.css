@@ -23,7 +23,10 @@
 .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 20px; background: #838d76; color: #e9e2d6; font-size: 16px; transition: opacity 200ms ease; }
 /* Mask for the CTA; the padding keeps room for the focus outline. */
 .ctaMask { display: block; overflow: clip; padding: 8px; margin: -8px; }
-.cta:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+.cta:focus-visible, .secondary:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+/* Secondary CTA: same size as the primary button, outlined instead of filled. */
+.secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 20px; border: 1px solid currentColor; font-size: 16px; transition: background-color 200ms ease; }
 .commitments { position: relative; overflow: clip; padding: 18px 0 clamp(4px, 1.2vh, 12px); color: rgb(64 32 12 / 62%); font-size: 12px; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; }
 .commitmentsTrack { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 24px; margin: 0; padding: 0; list-style: none; }
 .commitmentsTrack li:nth-child(2) { text-align: center; }
@@ -44,7 +47,10 @@
   transform: translateY(calc((1 - var(--hero-nav, 1)) * -24px));
 }
 @keyframes commitmentsMarquee { to { transform: translateX(-100%); } }
-@media (hover: hover) and (pointer: fine) { .cta:hover { opacity: .7; } }
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover { opacity: .7; }
+  .secondary:hover { background: rgb(64 32 12 / 6%); }
+}
 @media (max-width: 767px) {
   .hero { padding: 12px; }
   .media { flex-basis: 45%; }
@@ -52,6 +58,8 @@
   .title { font-size: clamp(64px, 19vw, 110px); }
   .introduction { align-items: center; width: 100%; max-width: 34ch; gap: 28px; font-size: 15px; }
   .cta { min-height: 44px; font-size: 14px; }
+  .actions { justify-content: center; gap: 12px; }
+  .secondary { min-height: 44px; font-size: 14px; }
   /* Mobile: same hairline band as desktop, scrolling on a loop. */
   .commitments {
     display: flex;
@@ -71,4 +79,4 @@
   .commitmentsTrack { animation: none; }
   .commitmentsClone { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .cta { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cta, .secondary { transition: none; } }
