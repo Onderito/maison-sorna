@@ -24,6 +24,10 @@ html { scroll-padding-top: 96px; }
   --layout-columns: 4;
   --layout-margin: 10px;
   --layout-gutter: 20px;
+  /* One grid column, as a share of a container spanning the grid width
+     (viewport minus both margins). Span n columns with
+     calc(var(--grid-col) * n + var(--layout-gutter) * (n - 1)). */
+  --grid-col: calc((100% - (var(--layout-columns) - 1) * var(--layout-gutter)) / var(--layout-columns));
   --space-unit: 8px;
   --section-title-compact: calc(var(--space-unit) * 5);
   --section-title-mobile-paper: calc(var(--space-unit) * 7);
@@ -73,6 +77,15 @@ html { scroll-padding-top: 96px; }
   --color-button: var(--button);
   --color-text-on-light: var(--text-on-light);
   --color-text-on-dark: var(--text-on-dark);
+}
+
+/* Homepage section titles (h2) step up to 7 × 8 = 56px from 1024px; other
+   pages keep --section-title-compact. */
+@media (min-width: 1024px) {
+  main[data-home] :is(#collection-title, #faq-title, #hospitality-title) {
+    font-size: calc(var(--space-unit) * 7);
+    line-height: calc(var(--space-unit) * 6);
+  }
 }
 
 /* Shared layout foundation. Keep full-bleed media outside this container. */

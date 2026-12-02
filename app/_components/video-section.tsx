@@ -5,7 +5,7 @@ import styles from "./video-section.module.css";
 export default function VideoSection() {
   return (
     <section className={styles.section} aria-label="Film SÖRNA">
-      <Image src="/figma/infuser/landscape.png" alt="" fill sizes="100vw" className={styles.media} />
+      <Image src="/accueil/infusion-poster.webp" alt="Thé versé dans un bol en céramique, à la lumière du soir" fill sizes="100vw" className={styles.media} />
     </section>
   );
 }

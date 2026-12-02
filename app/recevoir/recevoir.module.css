@@ -58,6 +58,10 @@
   .page[data-reception-pending] [data-reception-photo="tea"] { transform: scale(.68); }
   .page[data-reception-pending] [data-reception-photo="hospitality"] { transform: scale(.92); }
 }
+@media (min-width: 768px) {
+  /* Content between the grid margins. */
+  .request { padding-inline: var(--layout-margin); }
+}
 @media (min-width: 768px) and (max-width: 1023px) {
   .request .requestIntro h2 { font-size: var(--section-title-compact); }
   .requestIntro > p:not(.eyebrow) { display: none; }

@@ -15,7 +15,7 @@ export default function Page() {
       <UniversHero
         id="le-regard"
         scrollTarget="#le-the"
-        imageSrc="/ressentir/introductions/notre-regard.png"
+        imageSrc="/ressentir/introductions/notre-regard-bol.webp"
         title="Notre regard"
       />
       <RegardSections />

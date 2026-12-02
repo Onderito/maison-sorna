@@ -17,9 +17,9 @@
 
 /* The progress line replaces the drawer header's rule, so only one line shows. */
 .sheet > header { border-bottom: 0; }
-/* Close button sits outside the flow so the centred title is centred on the drawer, not beside the ×. */
-.sheet > header { justify-content: center; }
-.sheet > header > div { padding-inline: 48px; }
+/* Title on the same left edge as the questions; room kept on the right for the ×. */
+.sheet > header { justify-content: flex-start; }
+.sheet > header > div { padding-right: 48px; }
 /* Square close button flush in the drawer's top-right corner, outlined on its open sides. */
 .sheet > header > button {
   position: absolute;

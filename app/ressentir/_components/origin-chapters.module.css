@@ -83,6 +83,27 @@
 .photoReveal, .photoReveal > .photoContent { position: absolute; inset: 0; }
 .photoReveal { overflow: hidden; transform-origin: center; }
 
+/* Wide screens: chapters sit on the site's 10-column grid (margins and gutters
+   from the layout tokens); the 12-column layout above stays for smaller screens. */
+@media (min-width: 1200px) {
+  .letterChapter {
+    grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+    column-gap: var(--layout-gutter);
+    padding-inline: var(--layout-margin);
+  }
+  :is(.sancerre, .orna, .landscape) .mainPhoto { grid-column: 1 / 8; }
+  :is(.sancerre, .orna, .landscape) .letterIntroduction { grid-column: 8 / -1; }
+  :is(.sancerre, .orna, .landscape) .insetPhoto { grid-column: 2 / 5; }
+  :is(.sancerre, .orna, .landscape) .detailPhoto { grid-column: 7 / 10; }
+  :is(.sancerre, .orna, .landscape) .letterDescription { grid-column: 4 / 10; }
+  :is(.ile, .portrait) .letterHeader { grid-column: 1 / 6; }
+  :is(.ile, .portrait) .mainPhoto { grid-column: 7 / -1; }
+  :is(.ile, .portrait) .letterIntroduction { grid-column: 2 / 5; }
+  :is(.ile, .portrait) .insetPhoto { grid-column: 1 / 7; }
+  :is(.ile, .portrait) .detailPhoto { grid-column: 9 / -1; }
+  :is(.ile, .portrait) .letterDescription { grid-column: 1 / 8; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .letterChapter[data-origin-pending] :is([data-origin-copy], [data-origin-photo]) { visibility: hidden; }
 }

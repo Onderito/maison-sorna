@@ -21,23 +21,14 @@
   row-gap: 18px;
 }
 
-.newsletter { grid-column: 1 / -1; }
+.contact { grid-column: 1 / -1; }
+/* The address leads the column, a step above the 12px links. */
+.mail { margin-top: 8px; font-size: 16px; line-height: 1.4; }
 .heading {
   display: block;
   font-family: var(--font-cormorant-garamond), Georgia, serif;
   font-size: 14px;
   line-height: 1.2;
-}
-.email {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 42px;
-  max-width: 397px;
-  margin-top: 12px;
-  padding: 4px;
-  border: 1px solid var(--text-on-dark);
-  font-size: 12px;
 }
 .description {
   max-width: 412px;
@@ -89,7 +80,7 @@
 @media (max-width: 1023px) {
   .paper { padding: 20px; gap: 24px; }
   .columns { column-gap: 20px; row-gap: 24px; }
-  .newsletter { margin-bottom: 4px; }
+  .contact { margin-bottom: 4px; }
   .links { margin-top: 10px; }
 }
 
@@ -97,7 +88,6 @@
   .paper { padding: 16px; gap: 18px; }
   .columns { column-gap: 16px; row-gap: 16px; }
   .heading { font-size: 14px; }
-  .email { margin-top: 8px; height: 38px; }
   .description { font-size: 12px; }
   .links { margin-top: 6px; font-size: 12px; }
   .links a { padding-block: 2px; }
@@ -112,17 +102,15 @@
     gap: 36px;
   }
   .columns {
-    grid-template-columns: minmax(0, 2.6fr) repeat(3, minmax(0, 1.65fr)) minmax(0, 1.1fr);
+    grid-template-columns: minmax(0, 2.6fr) repeat(4, minmax(0, 1.65fr)) minmax(0, 1.1fr);
     gap: clamp(20px, 2.3vw, 40px);
   }
-  .newsletter { grid-column: auto; }
+  .contact { grid-column: auto; }
   .heading {
     font-size: 14px;
     font-weight: 500;
     letter-spacing: 0.025em;
   }
-  .newsletter .heading { font-weight: 400; letter-spacing: 0; }
-  .email { height: 49px; margin-top: 18px; font-size: 12px; font-weight: 400; }
   .description {
     margin-top: 12px;
     font-size: 12px;
@@ -150,9 +138,8 @@
   .footer { height: auto; min-height: 100svh; grid-template-rows: auto minmax(220px, 1fr); }
   .paper { gap: 40px; padding-block: 28px; }
   .columns { row-gap: 32px; }
-  .newsletter { margin-bottom: 16px; }
+  .contact { margin-bottom: 16px; }
   .heading { font-size: 14px; }
-  .email { font-size: 12px; }
   .description { font-size: 12px; }
   .links { font-size: 12px; }
   .legal, .copyright { font-size: 12px; }

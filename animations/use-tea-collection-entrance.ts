@@ -62,13 +62,19 @@ export function useTeaCollectionEntrance() {
 
       let headingEntrance: gsap.core.Timeline | null = null;
       if (!seenHeading.current) {
+        // The introduction rises line by line from its own masks, like the title.
+        const introductionSplit = SplitText.create(introduction, { type: "lines", mask: "lines", aria: "none" });
+        splits.push(introductionSplit);
         headingEntrance = gsap.timeline({
           defaults: { ease: "power2.out" },
-          onComplete: () => { seenHeading.current = true; },
+          onComplete: () => {
+            seenHeading.current = true;
+            queueMicrotask(() => { if (introductionSplit.isSplit) introductionSplit.revert(); });
+          },
           scrollTrigger: { trigger: header, start: "top 80%", once: true },
         })
           .fromTo(title, { yPercent: 110 }, { yPercent: 0, duration: 0.8 }, 0.04)
-          .fromTo(introduction, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.4 }, 0.18);
+          .fromTo(introductionSplit.lines, { yPercent: 110 }, { yPercent: 0, duration: 0.8, stagger: 0.06 }, 0.18);
         entrances.current.push(headingEntrance);
         if (headingEntrance.scrollTrigger) triggers.current.push(headingEntrance.scrollTrigger);
       }
@@ -85,7 +91,8 @@ export function useTeaCollectionEntrance() {
           opacity: 1,
           y: 0,
           duration: 0.6,
-          stagger: 0.065,
+          // Cards sharing a row arrive one after another, left to right.
+          stagger: 0.08,
           ease: "power2.out",
           clearProps: "transform,opacity",
         });

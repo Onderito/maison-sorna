@@ -57,10 +57,10 @@ vi.mock("./gsap", () => ({
 }));
 vi.mock("gsap/SplitText", () => ({
   SplitText: {
-    create: (_targets: unknown, options: { onSplit: (self: unknown) => void }) => {
+    create: (_targets: unknown, options: { onSplit?: (self: unknown) => void }) => {
       const split = { lines: [{}, {}], isSplit: true, revert: vi.fn() };
       harness.splits.push(split);
-      options.onSplit(split);
+      options.onSplit?.(split);
       return split;
     },
   },
@@ -166,7 +166,7 @@ describe("masked collection copy", () => {
     harness.setup?.();
     harness.timelines[2].options.onComplete?.();
     await Promise.resolve();
-    const revertOrder = harness.splits[0].revert.mock.invocationCallOrder[0];
+    const revertOrder = harness.splits[1].revert.mock.invocationCallOrder[0]; // [0] is the introduction
     const clearOrder = vi.mocked(gsap.set).mock.invocationCallOrder.at(-1)!;
     expect(revertOrder).toBeDefined();
     expect(clearOrder).toBeGreaterThan(revertOrder);

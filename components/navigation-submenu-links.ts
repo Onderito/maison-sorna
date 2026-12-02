@@ -20,11 +20,12 @@ export const recevoirNavigationLinks = [
 ] as const;
 
 export const footerNavigationGroups = [
-  { title: "Infuser", links: [...infuserNavigationLinks, { label: "Questions fréquentes", href: "/#faq" }] },
+  { title: "Infuser", links: infuserNavigationLinks },
   { title: "Appliquer", links: [
     { label: "Le second versant", href: "/appliquer#le-second-versant" },
   ] },
   { title: "Ressentir", links: ressentirNavigationLinks },
+  { title: "Recevoir", links: recevoirNavigationLinks },
 ] as const;
 
 export function getNavigationSubmenuLinks(href: string) {

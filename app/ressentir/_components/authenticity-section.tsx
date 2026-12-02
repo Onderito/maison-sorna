@@ -65,9 +65,9 @@ export default function AuthenticitySection() {
           setActiveIndex(nearest);
         }}
       >
-        {commitments.map((commitment) => (
+        {commitments.map((commitment, index) => (
           <li key={commitment.image} className={styles.card}>
-            <p data-proof-copy>{commitment.text}</p>
+            <p data-proof-copy><span className={styles.number} aria-hidden="true">0{index + 1}</span>{commitment.text}</p>
             <div className={styles.photograph} data-proof-photo>
               <Image
                 src={`/figma/ressentir/authenticite/${commitment.image}.png`}

@@ -93,3 +93,10 @@
 @media (min-width: 960px) and (max-width: 1199px) {
   .layout { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px; }
 }
+
+/* Wide screens: on the 10-column grid, introduction on columns 1–4, form on 6–10. */
+@media (min-width: 1200px) {
+  .layout { grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr)); gap: var(--layout-gutter); }
+  .editorial { grid-column: 1 / 5; }
+  .form { grid-column: 6 / -1; }
+}

@@ -88,3 +88,14 @@ figure.captioned[data-origin-photo] {
   .teaInset, .careApplication { grid-column: 1 / 10; }
   .teaDetail, .careTexture, .carePlant { grid-column: 4 / -1; }
 }
+
+/* Wide screens: the same placements on the site's 10-column grid. */
+@media (min-width: 1200px) {
+  .teaMain { grid-column: 1 / 8; }
+  .editorial .teaIntroduction, .editorial .teaNotes, .editorial .careRange { grid-column: 5 / -1; }
+  .teaInset { grid-column: 2 / 5; }
+  .teaDetail, .carePlant { grid-column: 7 / 10; }
+  .editorial .careAnhydre, .editorial .careIngredient { grid-column: 2 / 7; }
+  .careTexture { grid-column: 7 / -1; }
+  .careApplication { grid-column: 1 / 7; }
+}

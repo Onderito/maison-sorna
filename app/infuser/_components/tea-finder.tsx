@@ -20,7 +20,7 @@ export type TeaFinderCru = {
 
 const rise = (index: number) => ({ "--i": index }) as CSSProperties;
 
-export default function TeaFinder({ crus, triggerLabel = "Quel thé est fait pour vous ?", triggerClassName }: {
+export default function TeaFinder({ crus, triggerLabel = "Quel thé est fait pour vous\u00a0?", triggerClassName }: {
   crus: TeaFinderCru[];
   triggerLabel?: string;
   triggerClassName?: string;
@@ -76,7 +76,7 @@ export default function TeaFinder({ crus, triggerLabel = "Quel thé est fait pou
       <div className={drawer.veil} aria-hidden="true" onClick={close} />
       <section ref={sheetRef} className={`${drawer.sheet} ${styles.sheet}`}>
         <header className={drawer.header}>
-          <div><p className={drawer.eyebrow}>SÖRNA</p><h2 id="tea-finder-title">Quel thé est fait pour vous ?</h2></div>
+          <div><p className={drawer.eyebrow}>SÖRNA</p><h2 id="tea-finder-title">Quel thé est fait<br />pour vous&nbsp;?</h2></div>
           <button ref={closeButtonRef} type="button" className={drawer.close} onClick={close} aria-label="Fermer">×</button>
         </header>
 

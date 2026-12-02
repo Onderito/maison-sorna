@@ -1,0 +1,63 @@
+/* Ten-column grid (site-grid tokens). The section ends on the image's foot:
+   the photograph and the button share the same bottom line. */
+.section {
+  display: grid;
+  grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+  grid-template-rows: auto minmax(0, 1fr);
+  column-gap: var(--layout-gutter);
+  row-gap: 80px;
+  min-height: 100svh;
+  padding: 72px var(--layout-margin) 0;
+  color: var(--text-on-light);
+}
+
+.title {
+  grid-column: 1 / -1;
+  color: rgb(64 32 12 / 80%);
+  /* Size set for all homepage titles in globals.css (56px from 1024px). */
+  font-size: var(--section-title-compact);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.photo { position: relative; grid-column: 3 / 8; min-height: 480px; overflow: hidden; }
+.image { object-fit: cover; }
+
+.copy {
+  display: flex;
+  grid-column: 8 / -1;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: end;
+  gap: 32px;
+}
+.copy p { font-size: 20px; line-height: 1.4; color: rgb(64 32 12 / 80%); text-wrap: pretty; }
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  min-height: 52px;
+  padding: 10px 20px;
+  background: var(--button);
+  color: var(--text-on-dark);
+  font-size: 16px;
+  transition: opacity 200ms ease;
+}
+.cta:focus-visible { outline: 2px solid var(--text-on-light); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .cta:hover { opacity: 0.85; }
+}
+
+/* Tablet and phone: title, photograph, copy, then the action. */
+@media (max-width: 1023px) {
+  .section { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 32px; min-height: 0; padding: 96px var(--layout-margin) 0; }
+  .photo { grid-column: 1; min-height: 0; aspect-ratio: 4 / 5; }
+  .copy { grid-column: 1; align-self: start; gap: 24px; }
+  .copy p { font-size: 16px; line-height: 1.5; }
+}
+@media (max-width: 767px) {
+  .cta { min-height: 48px; }
+}

@@ -12,7 +12,7 @@ export const metadata = pageMetadata(
 export default function Page() {
   return (
     <>
-      <UniversHero id="la-preuve" title="La preuve" imageSrc="/figma/ressentir/authenticite/analyse-the.png" scrollTarget="#engagements" />
+      <UniversHero id="la-preuve" title="La preuve" imageSrc="/figma/ressentir/authenticite/hero-feuille.webp" scrollTarget="#engagements" />
       <AuthenticitySection />
     </>
   );

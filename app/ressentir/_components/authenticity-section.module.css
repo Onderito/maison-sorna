@@ -6,18 +6,49 @@
   color: var(--text-on-light);
 }
 
-.header { display: flex; flex-direction: column; align-items: center; gap: min(1.85185vw, 2.86482svh); text-align: center; }
-.title { color: #838d76; font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: min(10.41667vw, 16.11459svh); line-height: 0.96667; font-weight: 400; text-transform: uppercase; }
+.header { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+/* Same title as the homepage sections: brown, 600, 56px from 1024px. */
+.title { color: rgb(64 32 12 / 80%); font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: var(--section-title-compact); line-height: 1; font-weight: 600; text-transform: uppercase; }
 .titleMask { display: block; overflow: clip; padding-block: 0.14em; margin-block: -0.14em; }
 .titleMask > span { display: block; }
 .header p { font-size: 18px; line-height: 1.4; }
 .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15741vw; margin-top: min(6.30787vw, 9.75828svh); padding: 0; list-style: none; }
 .cards:focus-visible { outline: 2px solid var(--text-on-light); outline-offset: 6px; }
-.card { display: flex; flex-direction: column; align-items: center; gap: min(4.62963vw, 7.16204svh); min-width: 0; text-align: center; }
-.card p { font-size: 16px; line-height: 1.4; }
+.card { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+/* Editorial entries: a small sage number, then the commitment in the serif. */
+.card p { font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: 24px; line-height: 1.2; text-wrap: pretty; }
+.number { display: block; margin-bottom: 12px; color: #838d76; font-family: var(--font-manrope), Arial, sans-serif; font-size: 12px; letter-spacing: 0.12em; }
 .photograph { position: relative; width: 100%; aspect-ratio: 377 / 393; margin-top: auto; overflow: hidden; }
 .image { object-fit: cover; }
 .navigation { display: none; }
+
+@media (min-width: 1024px) {
+  .title { font-size: calc(var(--space-unit) * 7); line-height: calc(var(--space-unit) * 6); }
+}
+
+/* Wide screens, on the 10-column grid: the title holds the top left, the
+   statement answers it on columns 7–10, and the four entries run across
+   columns 3–10, every other one set lower for an editorial rhythm. */
+@media (min-width: 1200px) {
+  .section { justify-content: center; padding: 96px var(--layout-margin); }
+  .header {
+    display: grid;
+    grid-template-columns: repeat(var(--layout-columns), minmax(0, 1fr));
+    column-gap: var(--layout-gutter);
+    align-items: end;
+  }
+  .title { grid-column: 1 / 6; }
+  .header p { grid-column: 7 / -1; font-size: 18px; }
+  .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--layout-gutter);
+    margin: 80px 0 0 calc(var(--grid-col) * 2 + var(--layout-gutter) * 2);
+  }
+  .card:nth-child(even) { margin-top: 96px; }
+  /* Photograph first, caption below: the images keep a clean staggered line
+     whatever the length of each commitment. */
+  .photograph { order: -1; margin-top: 0; }
+}
 
 @media (max-width: 1199px) {
   .section { min-height: auto; padding: 40px 20px 24px; }
@@ -25,8 +56,6 @@
   .title {
     min-width: 0;
     max-width: 100%;
-    font-size: calc(var(--space-unit) * 5);
-    line-height: 1;
     white-space: normal;
     text-wrap: balance;
     overflow-wrap: anywhere;
@@ -35,7 +64,7 @@
   .cards { position: relative; display: flex; gap: 20px; margin-top: 40px; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
   .cards::-webkit-scrollbar { display: none; }
   .card { flex: 0 0 100%; gap: 24px; scroll-snap-align: start; scroll-snap-stop: always; }
-  .card p { font-size: 16px; }
+  .card p { font-size: 22px; }
   .navigation { display: flex; justify-content: center; margin-top: 16px; }
   .navigation button { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
   .navigation button span { width: 6px; height: 6px; border-radius: 50%; background: var(--text-on-light); opacity: 0.3; }
@@ -49,9 +78,8 @@
 
 @media (min-width: 768px) and (max-width: 1199px) {
   .section { padding: 64px 32px 40px; }
-  .title { font-size: calc(var(--space-unit) * 8); }
   .header p { font-size: 18px; line-height: 1.5; }
   .cards { width: 100%; max-width: 560px; margin-inline: auto; }
-  .card p { font-size: 18px; line-height: 1.5; }
+  .card p { font-size: 28px; line-height: 1.2; }
   .photograph { aspect-ratio: 4 / 3; }
 }

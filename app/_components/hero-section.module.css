@@ -19,7 +19,7 @@
    0.783em of the 0.9em line) plus 0.06em of air; margins keep the line box. */
 .letterMask { display: block; overflow: clip; height: .934em; padding-top: .091em; margin-top: -.091em; margin-bottom: .057em; }
 .letter { display: inline-block; }
-.introduction { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: min(465px, 40%); font-size: 20px; line-height: 1.35; letter-spacing: -.02em; }
+.introduction { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; width: calc(var(--grid-col) * 4 + var(--layout-gutter) * 3); /* columns 7–10 */ font-size: 20px; line-height: 1.35; letter-spacing: -.02em; }
 .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 20px; background: #838d76; color: #e9e2d6; font-size: 16px; transition: opacity 200ms ease; }
 /* Mask for the CTA; the padding keeps room for the focus outline. */
 .ctaMask { display: block; overflow: clip; padding: 8px; margin: -8px; }
@@ -51,6 +51,10 @@
   .cta:hover { opacity: .7; }
   .secondary:hover { background: rgb(64 32 12 / 6%); }
 }
+@media (min-width: 768px) and (max-width: 1023px) {
+  .introduction { width: calc(var(--grid-col) * 3 + var(--layout-gutter) * 2); } /* columns 4–6 of 6 */
+}
+
 @media (max-width: 767px) {
   .hero { padding: 12px; }
   .media { flex-basis: 45%; }
