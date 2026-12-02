@@ -41,7 +41,7 @@ export default function SiteFooter() {
         </div>
       </div>
       <div className={`${styles.photo} image-grain`}>
-        <Image src="/figma/footer/window.png" alt="Une fenêtre ouverte sur les collines, éclairée par une lumière dorée." fill sizes="100vw" className="object-cover" />
+        <Image src="/figma/footer/window.webp" alt="Une fenêtre ouverte sur les collines, éclairée par une lumière dorée." fill sizes="100vw" className="object-cover" />
         <p className={styles.signature}>SÖRNA</p>
       </div>
     </footer>

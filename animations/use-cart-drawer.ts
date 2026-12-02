@@ -82,7 +82,10 @@ export function useCartDrawer(isOpen: boolean) {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     gsap.set(sheetRef.current, { x: 0, xPercent: reduced ? 0 : 100, opacity: reduced ? 0 : 1 });
     dialog.showModal();
-    backgroundMotion.current = backgrounds.map((element) => {
+    // Blurring the whole page (often over a playing video) is the costliest
+    // effect on the site: touch devices keep only the tinted backdrop.
+    const blurPage = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    backgroundMotion.current = (blurPage ? backgrounds : []).map((element) => {
       const original = getComputedStyle(element).filter;
       return element.animate([
         { filter: original }, { filter: original === "none" ? "blur(5px)" : `${original} blur(5px)` },

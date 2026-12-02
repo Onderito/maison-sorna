@@ -7,27 +7,27 @@ export const teaEditions = [
   {
     handle: "pivoine-royale", title: "Pivoine Royale", family: "Thé blanc",
     signature: "La délicatesse de la feuille.", illustration: "02",
-    photograph: "/figma/infuser/product/pivoine-royale-feuilles.png", photographAlt: "Feuilles de Pivoine Royale.",
+    photograph: "/figma/infuser/product/pivoine-royale-feuilles.webp", photographAlt: "Feuilles de Pivoine Royale.",
   },
   {
     handle: "brume-des-cimes", title: "Brume des Cimes", family: "Thé vert",
     signature: "La fraîcheur du printemps.", illustration: "01",
-    photograph: "/figma/infuser/product/brume-des-cimes-feuilles.png", photographAlt: "Feuilles de Brume des Cimes.",
+    photograph: "/figma/infuser/product/brume-des-cimes-feuilles.webp", photographAlt: "Feuilles de Brume des Cimes.",
   },
   {
     handle: "miel-dorchidee", title: "Miel d’Orchidée", family: "Oolong",
     signature: "Une feuille, des notes florales.", illustration: "04",
-    photograph: "/figma/infuser/product/miel-dorchidee-feuilles.png", photographAlt: "Feuilles de Miel d’Orchidée.",
+    photograph: "/figma/infuser/product/miel-dorchidee-feuilles.webp", photographAlt: "Feuilles de Miel d’Orchidée.",
   },
   {
     handle: "sourcil-dor", title: "Sourcil d’Or", family: "Thé noir",
     signature: "Toute la profondeur du thé noir.", illustration: "03",
-    photograph: "/figma/infuser/product/sourcil-dor-feuilles.png", photographAlt: "Feuilles de Sourcil d’Or.",
+    photograph: "/figma/infuser/product/sourcil-dor-feuilles.webp", photographAlt: "Feuilles de Sourcil d’Or.",
   },
   {
     handle: "ecorce-de-feu", title: "Écorce de Feu", family: "Oolong de roche",
     signature: "La roche, le feu et le temps.", illustration: "05",
-    photograph: "/figma/infuser/product/ecorce-de-feu-feuilles.png", photographAlt: "Feuilles d’Écorce de Feu.",
+    photograph: "/figma/infuser/product/ecorce-de-feu-feuilles.webp", photographAlt: "Feuilles d’Écorce de Feu.",
   },
 ] as const;
 

@@ -6,7 +6,7 @@ export const metadata = pageMetadata(
   "/ressentir/la-preuve",
   "La preuve | SÖRNA",
   "Découvrez les engagements de la Maison et ses analyses indépendantes.",
-  "/figma/ressentir/authenticite/analyse-the.png",
+  "/figma/ressentir/authenticite/analyse-the.webp",
 );
 
 export default function Page() {

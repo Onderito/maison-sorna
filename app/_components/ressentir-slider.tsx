@@ -67,7 +67,7 @@ export function RessentirSlider({
           aria-label="Découvrir Ressentir"
         >
           <Image
-            src="/figma/ressentir/discover-card.png"
+            src="/figma/ressentir/discover-card.webp"
             alt=""
             fill
             sizes="(max-width: 768px) 148px, 188px"

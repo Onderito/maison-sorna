@@ -6,7 +6,7 @@ import TeaCollection from "@/app/infuser/_components/tea-collection";
 import VideoSection from "@/app/_components/video-section";
 import HospitalitySection from "@/app/_components/hospitality-section";
 
-export const metadata = pageMetadata("/", "SÖRNA | Thés de terroir et art du soin", "Découvrez les Cinq Sommets, cinq crus de thé purs, et l’univers de SÖRNA : le goût du terroir, la matière et l’attention portée aux gestes.", "/figma/infuser/hero-wuyi.png");
+export const metadata = pageMetadata("/", "SÖRNA | Thés de terroir et art du soin", "Découvrez les Cinq Sommets, cinq crus de thé purs, et l’univers de SÖRNA : le goût du terroir, la matière et l’attention portée aux gestes.", "/figma/infuser/hero-wuyi.webp");
 
 export default function Home() {
   return (

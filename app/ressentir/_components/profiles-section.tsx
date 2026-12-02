@@ -24,7 +24,7 @@ export default function ProfilesSection({ id, label, profiles }: ProfilesSection
         <ProfileReveal key={profile.id} className={styles.profile} aria-labelledby={`${profile.id}-title`}>
           <div className={styles.portrait} data-profile-portrait>
             <Image
-              src={profile.portraitSrc ?? "/figma/ressentir/fondateurs/portrait-provisoire.png"}
+              src={profile.portraitSrc ?? "/figma/ressentir/fondateurs/portrait-provisoire.webp"}
               alt={profile.portraitSrc ? `Portrait de ${profile.name} dans les vignes` : ""}
               fill
               sizes="(max-width: 767px) 100vw, 50vw"
@@ -45,7 +45,7 @@ export default function ProfilesSection({ id, label, profiles }: ProfilesSection
             {profile.role && <p className={styles.role} data-profile-role>{profile.role}</p>}
             <div className={styles.editorialPhoto} data-profile-editorial>
               <Image
-                src={profile.editorialSrc ?? "/figma/ressentir/fondateurs/portrait-provisoire.png"}
+                src={profile.editorialSrc ?? "/figma/ressentir/fondateurs/portrait-provisoire.webp"}
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 28vw, 1px"

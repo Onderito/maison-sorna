@@ -42,7 +42,7 @@ const chapters: Chapter[] = [
 const photoRoot = "/figma/ressentir/histoire";
 
 function chapterPhoto(chapter: Chapter, slot: PhotoSlot) {
-  return chapter.photos?.[slot] ?? { src: `${photoRoot}/${chapter.id}-photo-${slot}.png`, alt: "" };
+  return chapter.photos?.[slot] ?? { src: `${photoRoot}/${chapter.id}-photo-${slot}.webp`, alt: "" };
 }
 
 function SentenceParagraphs({ sentences }: { sentences: ReactNode[] }) {

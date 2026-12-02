@@ -70,7 +70,7 @@ export default function AuthenticitySection() {
             <p data-proof-copy><span className={styles.number} aria-hidden="true">0{index + 1}</span>{commitment.text}</p>
             <div className={styles.photograph} data-proof-photo>
               <Image
-                src={`/figma/ressentir/authenticite/${commitment.image}.png`}
+                src={`/figma/ressentir/authenticite/${commitment.image}.webp`}
                 alt=""
                 fill
                 sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1199px) 560px, 22vw"

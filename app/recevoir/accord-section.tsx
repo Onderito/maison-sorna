@@ -17,7 +17,7 @@ export default function AccordSection() {
       secondary
       id="l-art-de-l-accord"
       title="L’art de l’accord"
-      imageSrc="/recevoir/accords/art-de-l-accord.png"
+      imageSrc="/recevoir/accords/art-de-l-accord.webp"
       subtitle="Nos crus s’infusent plusieurs fois. À chaque infusion, le thé évolue et révèle d’autres nuances. Un même cru peut ainsi accompagner toute une carte, de l’entrée au dessert."
       scrollTarget="#accord-0"
     />
@@ -26,12 +26,12 @@ export default function AccordSection() {
         <div className={styles.editorial}>
           <h3 id={`accord-${index}`} className={styles.chapter}>{accord.title}</h3>
           <div className={styles.center}>
-            <div className={styles.thumbnail}><Image src={`/recevoir/accords/${accord.image}.png`} alt="" fill sizes="(max-width: 767px) 120px, 15vw" className={styles.image} /></div>
+            <div className={styles.thumbnail}><Image src={`/recevoir/accords/${accord.image}.webp`} alt="" fill sizes="(max-width: 767px) 120px, 15vw" className={styles.image} /></div>
             <p>{accord.text}</p>
           </div>
           <p className={styles.caption}>{["I", "II", "III", "IV", "V"][index]} — {accord.tea}</p>
         </div>
-        <div className={styles.scene}><Image src={`/recevoir/accords/${accord.image}.png`} alt={accord.alt} fill sizes="(max-width: 959px) 100vw, 50vw" className={styles.image} /></div>
+        <div className={styles.scene}><Image src={`/recevoir/accords/${accord.image}.webp`} alt={accord.alt} fill sizes="(max-width: 959px) 100vw, 50vw" className={styles.image} /></div>
         <span className={styles.shade} data-process-shade aria-hidden="true" />
       </article>)}
     </ProcessTransitions>

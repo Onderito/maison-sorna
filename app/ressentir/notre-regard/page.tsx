@@ -6,7 +6,7 @@ export const metadata = pageMetadata(
   "/ressentir/notre-regard",
   "Notre regard | SÖRNA",
   "Grandir au milieu des vignes laisse des habitudes : goûter avant de juger, et ne jamais séparer un goût de son lieu.",
-  "/ressentir/introductions/notre-regard.png",
+  "/ressentir/introductions/notre-regard.webp",
 );
 
 export default function Page() {

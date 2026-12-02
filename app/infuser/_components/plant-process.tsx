@@ -11,7 +11,7 @@ export default function PlantProcess({
 }) {
   return (
     <div id="infuser" className={styles.process}>
-      <UniversHero id="le-geste" title="Le geste" imageSrc="/figma/infuser/process/le-geste-cueillette.png" scrollTarget="#recolte" />
+      <UniversHero id="le-geste" title="Le geste" imageSrc="/figma/infuser/process/le-geste-cueillette.webp" scrollTarget="#recolte" />
       <ProcessTransitions className={styles.panels}>
         {steps.map((step, index) =>
           step.description && step.images ? (

@@ -3,7 +3,7 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  color: var(--text-on-light);
+  color: var(--text-brown);
   font-size: 16px;
   text-decoration: underline;
   text-underline-offset: 6px;
@@ -40,7 +40,7 @@
 .body { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding-block: 32px 8px; }
 .step { display: flex; flex-direction: column; min-width: 0; }
 
-.count { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: rgb(64 32 12 / 70%); }
+.count { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-brown); }
 .question { margin-top: 16px; font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: 40px; font-weight: 400; line-height: 1.1; }
 
 .answers { display: flex; flex-direction: column; gap: 12px; margin: 32px 0 0; padding: 0; list-style: none; }
@@ -51,7 +51,7 @@
   min-height: 56px;
   padding: 14px 20px;
   border: 1px solid rgb(64 32 12 / 22%);
-  color: var(--text-on-light);
+  color: var(--text-brown);
   font-size: 16px;
   line-height: 1.4;
   text-align: left;
@@ -65,16 +65,16 @@
 
 .photo { position: relative; aspect-ratio: 1.4; margin-top: 16px; background: var(--background); }
 .image { object-fit: contain; padding: 24px 22%; }
-.family { margin-top: 24px; font-size: 14px; color: rgb(64 32 12 / 75%); }
+.family { margin-top: 24px; font-size: 14px; color: var(--text-brown); }
 .title { margin-top: 8px; font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: 40px; font-weight: 400; line-height: 1.1; text-transform: uppercase; }
-.notes { margin-top: 12px; font-size: 16px; line-height: 1.5; color: rgb(64 32 12 / 80%); }
+.notes { margin-top: 12px; font-size: 16px; line-height: 1.5; color: var(--text-brown); }
 .price { margin-top: 16px; font-size: 18px; font-variant-numeric: tabular-nums; }
 
 .actions { display: flex; flex-direction: column; margin-top: 24px; }
 .actions > .answerMask { display: block; }
 .cta { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 52px; padding: 14px 18px; background: var(--button); color: var(--text-on-dark); font-size: 16px; cursor: pointer; }
-.alternative { margin-top: 16px; font-size: 14px; color: rgb(64 32 12 / 80%); }
-.alternative button { min-height: 44px; color: var(--text-on-light); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.alternative { margin-top: 16px; font-size: 14px; color: var(--text-brown); }
+.alternative button { min-height: 44px; color: var(--text-brown); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 
 /* Masked entrance: each line rises from below its mask (site signature). */
 .mask { display: block; overflow: clip; padding-block: 0.18em; margin-block: -0.18em; }

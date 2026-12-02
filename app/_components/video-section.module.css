@@ -1,2 +1,23 @@
 .section { position: relative; height: 100svh; overflow: hidden; background: var(--text-on-light); }
 .media { object-fit: cover; }
+
+/* A soft shade on the left keeps the ivory sentence readable over the film. */
+.section::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, rgb(20 12 6 / 55%), rgb(20 12 6 / 20%) 45%, transparent 70%); }
+.caption {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: var(--layout-margin);
+  /* Columns 1–4 of the grid. */
+  width: calc((100% - 2 * var(--layout-margin) - (var(--layout-columns) - 1) * var(--layout-gutter)) / var(--layout-columns) * 4 + var(--layout-gutter) * 3);
+  transform: translateY(-50%);
+  color: var(--text-on-dark);
+  font-family: var(--font-cormorant-garamond), Georgia, serif;
+  font-size: calc(var(--space-unit) * 7);
+  font-weight: 400;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+@media (max-width: 1023px) {
+  .caption { width: calc(100% - 2 * var(--layout-margin)); font-size: var(--section-title-compact); }
+}

@@ -20,7 +20,7 @@ export function isIndexable(): boolean {
     url.protocol === "https:" && !["localhost", "127.0.0.1", "[::1]"].includes(url.hostname);
 }
 
-export function pageMetadata(path: string, title: string, description: string, image = "/figma/infuser/hero-wuyi.png"): Metadata {
+export function pageMetadata(path: string, title: string, description: string, image = "/figma/infuser/hero-wuyi.webp"): Metadata {
   const url = new URL(path, getSiteUrl()).href;
   return {
     title, description,

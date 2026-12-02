@@ -4,7 +4,7 @@
 }
 
 .cuveesLabel { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
-.cuveesList { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; color: #838d76; font-size: 12px; line-height: 1.5; }
+.cuveesList { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; color: var(--text-brown); font-size: 12px; line-height: 1.5; }
 
 
 .step {
@@ -14,7 +14,7 @@
   grid-template-rows: minmax(0, 58svh) minmax(0, 42svh);
   height: 100svh;
   overflow: hidden;
-  color: var(--text-on-light);
+  color: var(--text-brown);
   /* Pinned panels must stay opaque as they overlap during scrolling. */
   background: var(--paper-background);
   /* A viewport-fixed texture on every overlapping sticky panel forces
@@ -70,7 +70,7 @@
 }
 
 .stepTitle {
-  color: #838d76;
+  color: var(--text-brown);
   font-family: var(--font-cormorant-garamond), Georgia, serif;
   font-size: 32px;
   font-weight: 400;

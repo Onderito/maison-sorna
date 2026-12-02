@@ -8,7 +8,7 @@ import ReceptionMotion from "./reception-motion";
 import styles from "./recevoir.module.css";
 import heroMedia from "@/components/hero-media.module.css";
 
-export const metadata = pageMetadata("/recevoir", "Thés pour hôtels, restaurants et bars | SÖRNA", "Des crus de thé pour les restaurants, les pâtissiers, les bars et les hôtels. Découvrez notre accompagnement et demandez une dégustation professionnelle.", "/recevoir/hero-table.png");
+export const metadata = pageMetadata("/recevoir", "Thés pour hôtels, restaurants et bars | SÖRNA", "Des crus de thé pour les restaurants, les pâtissiers, les bars et les hôtels. Découvrez notre accompagnement et demandez une dégustation professionnelle.", "/recevoir/hero-table.webp");
 
 export default function RecevoirPage() {
   return <>

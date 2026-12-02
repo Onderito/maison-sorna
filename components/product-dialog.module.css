@@ -12,7 +12,7 @@
   border: 0;
   overflow: hidden;
   background: transparent;
-  color: var(--text-on-light);
+  color: var(--text-brown);
   isolation: isolate;
 }
 .dialog::backdrop { background: transparent; }

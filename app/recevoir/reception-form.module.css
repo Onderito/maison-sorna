@@ -1,13 +1,13 @@
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: max(32px, 6vw); width: 100%; overflow-anchor: none; }
 .editorial { min-width: 0; color: var(--text-on-dark); }
-.form { display: flex; flex-direction: column; gap: 16px; min-width: 0; height: 560px; padding: 32px; background: var(--background); color: var(--foreground); }
+.form { display: flex; flex-direction: column; gap: 16px; min-width: 0; height: 560px; padding: 32px; background: var(--background); color: var(--text-brown); }
 .progress { width: min(100%, 320px); padding: 0; margin: 32px 0 12px; list-style: none; }
 .progress li { display: grid; grid-template-columns: 32px 1fr; align-items: baseline; gap: 16px; border-bottom: 1px solid rgb(233 226 214 / 22%); padding-block: 10px; color: rgb(233 226 214 / 55%); font-size: 14px; line-height: 1.5; }
 .progress li[data-active="true"] { color: var(--text-on-dark); border-bottom-color: var(--text-on-dark); }
 .progress li[data-complete="true"] { color: rgb(233 226 214 / 82%); }
 .stageNumber { font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: 24px; line-height: 1; font-variant-numeric: tabular-nums; }
 .step { min-height: 0; opacity: 1; transform: translateY(0); }
-.stepLabel { margin: 0 0 16px; color: rgb(64 32 12 / 65%); font-size: 11px; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; }
+.stepLabel { margin: 0 0 16px; color: var(--text-brown); font-size: 11px; line-height: 1.5; letter-spacing: .12em; text-transform: uppercase; }
 .step[data-instant="false"] { transition: opacity 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), transform 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
 @starting-style { .step[data-instant="false"] { opacity: 0; transform: translateY(8px); } }
 .question { font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: 32px; font-weight: 400; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
@@ -25,7 +25,7 @@
 .fields input, .message textarea { display: block; width: 100%; min-width: 0; min-height: 44px; padding: 8px 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: transparent; font-size: 16px; line-height: 1.5; }
 .fields input:focus, .message textarea:focus { outline: none; }
 .fields input:focus-visible, .message textarea:focus-visible { border-bottom-color: var(--foreground); }
-.optional { color: rgb(64 32 12 / 65%); font-size: 12px; font-weight: 400; }
+.optional { color: var(--text-brown); font-size: 12px; font-weight: 400; }
 .footer { display: flex; flex: none; flex-direction: column; justify-content: flex-end; gap: 12px; min-height: 80px; margin-top: auto; }
 .actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .back { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-size: 13px; cursor: pointer; }
@@ -35,7 +35,7 @@
 .hint:has(.textButton) { display: flex; align-items: center; gap: 8px; margin-block: 4px 12px; }
 .summary { margin: 0; }
 .summary > div { position: relative; padding: 8px 76px 8px 0; border-top: 1px solid var(--rule); }
-.summary dt { margin-bottom: 2px; font-size: 11px; line-height: 1.4; color: rgb(64 32 12 / 70%); }
+.summary dt { margin-bottom: 2px; font-size: 11px; line-height: 1.4; color: var(--text-brown); }
 .summary dt .textButton { position: absolute; top: 50%; right: 0; transform: translateY(-50%); }
 .summary dd { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin: 0; overflow-wrap: anywhere; font-size: 13px; line-height: 1.45; }
 .summary dd > span { font-size: inherit; }
@@ -43,7 +43,7 @@
 .addDetail .optional { margin-left: auto; }
 .message textarea { height: 80px; min-height: 80px; resize: none; }
 .privacy, .delivery { font-size: 11px; line-height: 1.65; }
-.privacy { max-width: 42em; color: rgb(64 32 12 / 75%); }
+.privacy { max-width: 42em; color: var(--text-brown); }
 .email { display: inline-flex; align-items: center; min-height: 44px; margin-top: 4px; font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
 .error { margin-top: 12px; font-size: 13px; line-height: 1.6; }
 @media (hover: hover) and (pointer: fine) {

@@ -3,7 +3,7 @@ import SiteNavigation from "@/components/site-navigation";
 
 export default function CartLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="min-h-screen text-text-on-light">
+    <div className="min-h-screen text-text-brown">
       <SiteNavigation tone="dark" />
       {children}
     </div>

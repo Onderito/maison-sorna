@@ -10,7 +10,7 @@
 .center { display: flex; flex-direction: column; align-items: center; gap: 24px; margin-block: 32px; }
 .thumbnail { position: relative; width: 29%; aspect-ratio: 244 / 321; }
 .center p { max-width: 648px; padding-inline: 24px; font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: 32px; font-weight: 400; line-height: 1.15; letter-spacing: -.02em; text-align: left; text-indent: 22%; text-wrap: pretty; }
-.caption { font-size: 16px; text-transform: uppercase; color: #838d76; }
+.caption { font-size: 16px; text-transform: uppercase; color: var(--text-brown); }
 .scene { position: relative; min-height: 0; }
 .image { object-fit: cover; }
 .shade { position: absolute; inset: 0; z-index: 2; background: #000; opacity: 0; pointer-events: none; }

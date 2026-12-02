@@ -9,7 +9,11 @@ import CustomerAccountLink from "@/components/customer-account-link";
 import { getNavigationSubmenuLinks } from "./navigation-submenu-links";
 import styles from "./site-navigation.module.css";
 
-const easing = "cubic-bezier(0.23, 1, 0.32, 1)";
+// GSAP power2.out (cubic out) as a CSS curve: the menu drops in from the top
+// over 1.2s and leaves upward faster, in 0.8s.
+const easing = "cubic-bezier(0.33, 1, 0.68, 1)";
+const openDuration = 1200;
+const closeDuration = 800;
 
 type MobileNavigationProps = {
   pathname: string;
@@ -52,8 +56,8 @@ export default function MobileNavigation({ pathname, items }: MobileNavigationPr
     setOpen(true);
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       animationRef.current = dialog.animate(
-        [{ opacity: 0, transform: "translateY(-16px)" }, { opacity: 1, transform: "translateY(0px)" }],
-        { duration: 250, easing },
+        [{ transform: "translateY(calc(-100% - 16px))" }, { transform: "translateY(0%)" }],
+        { duration: openDuration, easing },
       );
     }
   };
@@ -63,15 +67,15 @@ export default function MobileNavigation({ pathname, items }: MobileNavigationPr
     if (!dialog?.open || closingRef.current) return;
     closingRef.current = true;
     const appearance = getComputedStyle(dialog);
-    const firstFrame = { opacity: appearance.opacity, transform: appearance.transform };
+    const firstFrame = { transform: appearance.transform };
     animationRef.current?.cancel();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       dialog.close();
       return;
     }
     const animation = dialog.animate(
-      [firstFrame, { opacity: 0, transform: "translateY(-16px)" }],
-      { duration: 200, easing },
+      [firstFrame, { transform: "translateY(calc(-100% - 16px))" }],
+      { duration: closeDuration, easing },
     );
     animationRef.current = animation;
     animation.onfinish = () => dialog.close();

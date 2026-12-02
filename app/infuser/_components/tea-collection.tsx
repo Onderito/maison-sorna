@@ -42,9 +42,12 @@ export default async function TeaCollection({ variant = "page" }: { variant?: "p
           const photographAlt = teaEntry?.photographAlt ?? edition.photographAlt;
           const variants = product?.variants.nodes ?? [];
           const available = variants.filter((variant) => variant.availableForSale);
-          const prices = (available.length ? available : variants).map((variant) => variant.price);
-          const minimum = prices.reduce<(typeof prices)[number] | null>((current, price) =>
-            !current || Number(price.amount) < Number(current.amount) ? price : current, null);
+          const cheapest = (available.length ? available : variants).reduce<(typeof variants)[number] | null>((current, item) =>
+            !current || Number(item.price.amount) < Number(current.price.amount) ? item : current, null);
+          const minimum = cheapest?.price ?? null;
+          // The format the price buys (e.g. "50 g"), read from the Shopify variant.
+          const format = cheapest ? (cheapest.selectedOptions?.find((option) => option.name !== "Title")?.value
+            ?? (cheapest.title !== "Default Title" ? cheapest.title : "")) : "";
           const price = minimum ? new Intl.NumberFormat("fr-FR", {
             style: "currency", currency: minimum.currencyCode, maximumFractionDigits: 2, minimumFractionDigits: 0,
           }).format(Number(minimum.amount)) : null;
@@ -62,7 +65,7 @@ export default async function TeaCollection({ variant = "page" }: { variant?: "p
               <h3 className={styles.textMask}><span data-collection-reveal={textReveal}>{product?.title ?? edition.title}</span></h3>
               {(notes || description) && <p className={`${styles.description} ${styles.textMask}`}><span data-collection-reveal={textReveal}>{notes || description}</span></p>}
               <div className={styles.textMask}><div className={styles.bottom} data-collection-reveal={textReveal}>
-                {price && <p className={styles.price}>{variant === "row" ? (available.length ? null : "Épuisé · ") : available.length ? "À partir de " : "Épuisé · "}<span>{price}</span></p>}
+                {price && <p className={styles.price}>{variant === "row" ? (available.length ? null : "Épuisé · ") : available.length ? "À partir de " : "Épuisé · "}<span>{price}</span>{format && <small className={styles.format}>/{format.match(/\d+(?:[.,]\d+)?\s*k?g\b/i)?.[0].replace(/\s*(k?g)$/i, "\u00a0$1") ?? format}</small>}</p>}
                 <span className={styles.discover}>{product ? "Découvrir le cru" : failed ? "Indisponible pour le moment" : "Présentation à venir"}</span>
               </div></div>
             </div>

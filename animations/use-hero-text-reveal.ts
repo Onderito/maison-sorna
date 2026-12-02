@@ -81,7 +81,7 @@ export function useHeroTextReveal(afterPageReveal?: AfterPageReveal) {
           finishRef.current = null;
           gsap.set([...fixedLines, ...letterPieces, ...actions], { clearProps: "opacity,transform" });
           if (intro) {
-            gsap.set(intro.all, { clearProps: "clipPath,opacity,visibility,transform" });
+            gsap.set(intro.all, { clearProps: "clipPath,opacity,visibility,transform,willChange" });
             intro.nav.style.removeProperty("--hero-nav");
           }
           return;
@@ -99,9 +99,19 @@ export function useHeroTextReveal(afterPageReveal?: AfterPageReveal) {
         if (fixedTitle && fixedCopy) gsap.set(fixedCopy, { yPercent: 150 });
         gsap.set(fadedActions, { opacity: 0, y: 8 });
         gsap.set(maskedActions, { yPercent: 130 });
+        // The opening is drawn with transforms only (no clip-path repaint over
+        // the playing video): the frame scales open from its centre while the
+        // video inside is counter-scaled by the inverse, so it never stretches.
+        // sx/sy = frame scale, zoom = the landscape's own slow zoom-out.
+        const opening = { sx: 0.002, sy: 0.004, zoom: 1.3 };
+        const applyOpening = () => {
+          if (!intro) return;
+          gsap.set(intro.media, { scaleX: opening.sx, scaleY: opening.sy });
+          if (intro.inner) gsap.set(intro.inner, { scaleX: opening.zoom / opening.sx, scaleY: opening.zoom / opening.sy });
+        };
         if (intro) {
-          gsap.set(intro.media, { clipPath: "inset(50% 50% 50% 50%)" });
-          if (intro.inner) gsap.set(intro.inner, { scale: 1.3 });
+          gsap.set([intro.media, intro.inner].filter(Boolean), { transformOrigin: "50% 50%", willChange: "transform" });
+          applyOpening();
           gsap.set(intro.nav, { "--hero-nav": 0 });
           if (intro.rule) gsap.set(intro.rule, { scaleX: 0 });
           gsap.set(intro.commitments, { yPercent: 220, visibility: "visible" });
@@ -118,7 +128,7 @@ export function useHeroTextReveal(afterPageReveal?: AfterPageReveal) {
             // Keep measured line masks to preserve the centered composition.
             gsap.set([...fixedLines, ...letterPieces, ...self.lines, ...self.words, ...actions], { clearProps: "transform,opacity" });
             if (intro) {
-              gsap.set(intro.all, { clearProps: "clipPath,opacity,visibility,transform" });
+              gsap.set(intro.all, { clearProps: "clipPath,opacity,visibility,transform,willChange" });
               intro.nav.style.removeProperty("--hero-nav");
             }
           },
@@ -142,13 +152,9 @@ export function useHeroTextReveal(afterPageReveal?: AfterPageReveal) {
           const horizon = CustomEase.create("", "0.77,0,0.175,1");
           // A hairline is drawn across the middle, then the landscape opens from it.
           entrance
-            // Explicit from values: browsers shorten computed insets, which would
-            // pair the wrong numbers and open the image unevenly.
-            .fromTo(intro.media, { clipPath: "inset(50% 50% 50% 50%)" },
-              { clipPath: "inset(49.8% 0% 49.8% 0%)", duration: 0.6, ease: "power3.inOut" }, 0)
-            .fromTo(intro.media, { clipPath: "inset(49.8% 0% 49.8% 0%)" },
-              { clipPath: "inset(0% 0% 0% 0%)", duration: 1.05, ease: horizon, immediateRender: false }, 0.55);
-          if (intro.inner) entrance.to(intro.inner, { scale: 1, duration: 1.6, ease: "expo.out" }, 0.55);
+            .to(opening, { sx: 1, duration: 0.6, ease: "power3.inOut", onUpdate: applyOpening }, 0)
+            .to(opening, { sy: 1, duration: 1.05, ease: horizon, onUpdate: applyOpening }, 0.55)
+            .to(opening, { zoom: 1, duration: 1.6, ease: "expo.out", onUpdate: applyOpening }, 0.55);
           entrance.addLabel("cadre", timing.cadre);
           entrance.to(intro.nav, { "--hero-nav": 1, duration: 0.9, ease: "expo.out" }, "cadre");
           if (intro.rule) entrance.to(intro.rule, { scaleX: 1, duration: 1, ease: horizon }, "cadre");

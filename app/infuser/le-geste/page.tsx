@@ -6,7 +6,7 @@ export const metadata = pageMetadata(
   "/infuser/le-geste",
   "Le geste | SÖRNA",
   "De la cueillette à la torréfaction, cinq gestes façonnent nos thés.",
-  "/figma/infuser/process/le-geste-cueillette.png",
+  "/figma/infuser/process/le-geste-cueillette.webp",
 );
 
 export default function Page() {

@@ -8,7 +8,7 @@
   min-height: 100svh;
   /* 96px between homepage sections. */
   padding: 96px var(--layout-margin);
-  color: var(--text-on-light);
+  color: var(--text-brown);
 }
 
 .header {
@@ -19,7 +19,7 @@
 
 .title {
   /* Same colour as the homepage hero title. */
-  color: rgb(64 32 12 / 80%);
+  color: var(--text-brown);
   font-size: var(--section-title-compact);
   font-weight: 600;
   line-height: 1.2143;
@@ -33,7 +33,7 @@
   font-family: var(--font-manrope), Arial, sans-serif;
   font-size: 18px;
   line-height: 1.5;
-  color: rgb(64 32 12 / 80%);
+  color: var(--text-brown);
 }
 
 /* One centred column of questions; no photograph. */
@@ -98,7 +98,7 @@
   font-weight: 500;
   line-height: 1.35;
   text-align: left;
-  color: var(--text-on-light);
+  color: var(--text-brown);
   cursor: pointer;
   list-style: none;
   overflow-wrap: anywhere;
@@ -163,7 +163,7 @@
   font-size: 16px;
   font-weight: 400;
   line-height: 1.6;
-  color: var(--text-on-light);
+  color: var(--text-brown);
   text-wrap: pretty;
   opacity: 0;
   transform: translateY(-4px);
@@ -187,7 +187,7 @@
   margin-top: 40px; /* + the 24px list gap = 64px */
   font-size: 16px;
   line-height: 1.4;
-  color: rgb(64 32 12 / 70%);
+  color: var(--text-brown);
   text-align: center;
 }
 .contactButton {

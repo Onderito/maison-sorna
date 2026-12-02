@@ -3,7 +3,7 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 100;
-  color: var(--text-on-light);
+  color: var(--text-brown);
   transform: translateY(0);
 }
 
@@ -62,7 +62,7 @@
   width: 24px;
   height: 52px;
   background: currentColor;
-  mask: url("/logos/sorna-beige.png") center / contain no-repeat;
+  mask: url("/logos/sorna-beige.webp") center / contain no-repeat;
 }
 
 /* The homepage bar is slimmer (44px); keep the mark's proportions inside it. */

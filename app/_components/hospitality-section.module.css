@@ -8,12 +8,12 @@
   row-gap: 80px;
   min-height: 100svh;
   padding: 72px var(--layout-margin) 0;
-  color: var(--text-on-light);
+  color: var(--text-brown);
 }
 
 .title {
   grid-column: 1 / -1;
-  color: rgb(64 32 12 / 80%);
+  color: var(--text-brown);
   /* Size set for all homepage titles in globals.css (56px from 1024px). */
   font-size: var(--section-title-compact);
   font-weight: 600;
@@ -22,6 +22,8 @@
 }
 
 .photo { position: relative; grid-column: 3 / 8; min-height: 480px; overflow: hidden; }
+/* The curtain moves the frame and its contents in opposite directions. */
+.photoInner { position: absolute; inset: 0; }
 .image { object-fit: cover; }
 
 .copy {
@@ -32,7 +34,7 @@
   align-self: end;
   gap: 32px;
 }
-.copy p { font-size: 20px; line-height: 1.4; color: rgb(64 32 12 / 80%); text-wrap: pretty; }
+.copy p { font-size: 20px; line-height: 1.4; color: var(--text-brown); text-wrap: pretty; }
 
 .cta {
   display: inline-flex;

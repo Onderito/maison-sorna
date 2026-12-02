@@ -6,7 +6,6 @@ import HeroTextReveal from "@/components/hero-text-reveal";
 import styles from "./hero-section.module.css";
 import heroMedia from "@/components/hero-media.module.css";
 
-// Previous mist-loop-v1 and wuyi-mist-loop-v2 assets remain available for comparison.
 const defaultVideoSrc = "/figma/hero/wuyi-panorama-loop-v3.mp4";
 
 const commitments = ["Sans arôme ajouté", "Origines identifiées", "Récoltes analysées en laboratoire"];

@@ -4,7 +4,7 @@ import UniversHero from "@/components/univers-hero";
 import heroMedia from "@/components/hero-media.module.css";
 import SiteFooter from "@/components/site-footer";
 
-export const metadata = pageMetadata("/appliquer", "Appliquer, le second versant du soin | SÖRNA", "Découvrez le second versant de SÖRNA : une approche du soin attentive à la matière et aux gestes, dans le prolongement de notre regard sur le thé.", "/figma/appliquer/hero-soin.png");
+export const metadata = pageMetadata("/appliquer", "Appliquer, le second versant du soin | SÖRNA", "Découvrez le second versant de SÖRNA : une approche du soin attentive à la matière et aux gestes, dans le prolongement de notre regard sur le thé.", "/figma/appliquer/hero-soin.webp");
 
 export default function AppliquerPage() {
   return (
@@ -22,7 +22,7 @@ export default function AppliquerPage() {
           scrollTarget="#appliquer"
         >
           <Image
-            src="/figma/appliquer/hero-soin.png"
+            src="/figma/appliquer/hero-soin.webp"
             alt=""
             fill
             sizes="100vw"

@@ -12,7 +12,7 @@
    then leave upward one after another. */
 .column {
   flex: 1;
-  background: var(--background) url("/figma/infuser/process/background.png") calc(var(--column) * -20vw) 0 / 100vw 100vh no-repeat;
+  background: var(--background) url("/figma/infuser/process/background.webp") calc(var(--column) * -20vw) 0 / 100vw 100vh no-repeat;
 }
 
 /* Fades in while the curtain covers, fades as the staircase leaves. */

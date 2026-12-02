@@ -6,7 +6,7 @@ export const metadata = pageMetadata(
   "/ressentir/ceux-qui-l-accompagnent",
   "Ceux qui l’accompagnent | SÖRNA",
   "Une maison se construit aussi avec ceux qui lui donnent une voix, une image et une présence.",
-  "/ressentir/introductions/ceux-accompagnent.png",
+  "/ressentir/introductions/ceux-accompagnent.webp",
 );
 
 export default function Page() {
@@ -15,7 +15,7 @@ export default function Page() {
       <UniversHero
         id="ceux-qui-l-accompagnent"
         scrollTarget="#les-contributeurs"
-        imageSrc="/ressentir/introductions/ceux-accompagnent.png"
+        imageSrc="/ressentir/introductions/ceux-accompagnent.webp"
         title={<>Ceux qui<br /> l’accompagnent</>}
       />
       <ContributorsSection />

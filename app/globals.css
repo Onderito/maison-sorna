@@ -13,11 +13,13 @@ html { scroll-padding-top: 96px; }
 :root {
   --background: #e9e2d6;
   /* Shared paper texture for the page and opaque panels. */
-  --paper-background: var(--background) url("/figma/infuser/process/background.png") center top / cover no-repeat fixed;
+  --paper-background: var(--background) url("/figma/infuser/process/background.webp") center top / cover no-repeat fixed;
   --foreground: #40200c;
   --accent: #a9823d;
   --button: #838d76;
   --text-on-light: #40200c;
+  /* Every text on a light ground: the brown of the homepage SÖRNA title. */
+  --text-brown: rgb(64 32 12 / 80%);
   --text-on-dark: #e9e2d6;
   --image-noise-opacity: 0.25;
   --image-noise-size: 0.5px;
@@ -50,7 +52,7 @@ html { scroll-padding-top: 96px; }
   :root {
     /* 1536 source pixels at 512 CSS pixels preserve detail on 3x screens.
        Repeat at a stable scale instead of stretching over a tall page. */
-    --paper-background: var(--background) url("/figma/infuser/process/background.png") center top / 512px auto repeat scroll;
+    --paper-background: var(--background) url("/figma/infuser/process/background.webp") center top / 512px auto repeat scroll;
   }
 }
 
@@ -76,6 +78,7 @@ html { scroll-padding-top: 96px; }
   --color-accent: var(--accent);
   --color-button: var(--button);
   --color-text-on-light: var(--text-on-light);
+  --color-text-brown: var(--text-brown);
   --color-text-on-dark: var(--text-on-dark);
 }
 
@@ -102,7 +105,7 @@ html { scroll-padding-top: 96px; }
 
 body {
   background: var(--paper-background);
-  color: var(--foreground);
+  color: var(--text-brown);
   font-family: var(--font-manrope), Arial, Helvetica, sans-serif;
 }
 

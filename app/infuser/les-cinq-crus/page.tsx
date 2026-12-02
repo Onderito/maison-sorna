@@ -9,7 +9,7 @@ export const metadata = pageMetadata(
   "/infuser/les-cinq-crus",
   "Les cinq crus | SÖRNA",
   "Découvrez les cinq crus de la collection Les Cinq Sommets et leurs terroirs.",
-  "/figma/infuser/hero-wuyi.png",
+  "/figma/infuser/hero-wuyi.webp",
 );
 
 export default function Page() {

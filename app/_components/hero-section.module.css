@@ -6,7 +6,7 @@
   height: 100svh;
   padding: 20px;
   background: var(--paper-background);
-  color: rgb(64 32 12 / 80%);
+  color: var(--text-brown);
 }
 .media { position: relative; flex: 1 1 59%; min-height: 0; overflow: hidden; }
 .media > div { width: 100%; height: 100%; }
@@ -27,7 +27,7 @@
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 /* Secondary CTA: same size as the primary button, outlined instead of filled. */
 .secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 10px 20px; border: 1px solid currentColor; font-size: 16px; transition: background-color 200ms ease; }
-.commitments { position: relative; overflow: clip; padding: 18px 0 clamp(4px, 1.2vh, 12px); color: rgb(64 32 12 / 62%); font-size: 12px; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; }
+.commitments { position: relative; overflow: clip; padding: 18px 0 clamp(4px, 1.2vh, 12px); color: var(--text-brown); font-size: 12px; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; }
 .commitmentsTrack { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 24px; margin: 0; padding: 0; list-style: none; }
 .commitmentsTrack li:nth-child(2) { text-align: center; }
 .commitmentsTrack li:nth-child(3) { text-align: right; }

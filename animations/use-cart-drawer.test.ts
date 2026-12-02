@@ -28,7 +28,8 @@ function Scene(nested = false) {
   vi.stubGlobal("window", { innerWidth: 1000 });
   vi.stubGlobal("HTMLElement", class {});
   vi.stubGlobal("getComputedStyle", () => ({ paddingRight: "0px", filter: "none" }));
-  vi.stubGlobal("matchMedia", () => ({ matches: false }));
+  // A desktop with a fine pointer (page blur on), motion not reduced.
+  vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("pointer: fine") }));
   vi.stubGlobal("requestAnimationFrame", vi.fn(() => 1));
   vi.stubGlobal("cancelAnimationFrame", vi.fn());
   harness.lenis.isStopped = nested;

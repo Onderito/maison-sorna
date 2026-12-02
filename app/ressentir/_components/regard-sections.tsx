@@ -21,7 +21,7 @@ const sections: RegardSection[] = [
     id: "le-the",
     title: "Le thé",
     introduction: ["Ce regard s’est d’abord posé sur les monts Wuyi, au nord du Fujian, en Chine.", "Comme à Sancerre, la roche, l’altitude et l’exposition y façonnent la feuille, d’une parcelle à l’autre."],
-    images: { main: "/figma/infuser/hero-wuyi.png", inset: "/figma/ressentir/regard/le-the.png", detail: "/figma/ressentir/regard/le-the-oolong-bambou.webp" },
+    images: { main: "/figma/infuser/hero-wuyi.webp", inset: "/figma/ressentir/regard/le-the.webp", detail: "/figma/ressentir/regard/le-the-oolong-bambou.webp" },
     alts: { detail: "Feuilles d’oolong roulées et séchées sur un plateau traditionnel en bambou tressé" },
     rightTitle: "Rien que la feuille",
     rightText: [<><strong>Cinq crus</strong> cueillis au printemps, sans assemblage <strong>ni arôme ajouté.</strong></>, "Dans la tasse, ce que la feuille a reçu de son sol et de ceux qui l’ont travaillée."],

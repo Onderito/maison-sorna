@@ -27,6 +27,7 @@ export type ShopifyVariant = {
     referenceUnit: string | null;
     referenceValue: number;
   } | null;
+  selectedOptions?: { name: string; value: string }[];
 };
 
 export type ShopifyProduct = {

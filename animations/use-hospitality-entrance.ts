@@ -23,19 +23,26 @@ export function useHospitalityEntrance() {
       const copy = section.querySelector<HTMLElement>("[data-hospitality-copy]");
       const action = section.querySelector<HTMLElement>("[data-hospitality-action]");
       const photo = section.querySelector<HTMLElement>("[data-hospitality-photo]");
-      if (!title || !copy || !action || !photo) return;
+      const photoInner = section.querySelector<HTMLElement>("[data-hospitality-photo-inner]");
+      if (!title || !copy || !action || !photo || !photoInner) return;
       gsap.set(action, { autoAlpha: 0, y: 8 });
       // Curtain: the photograph opens from its left edge and finishes on the
-      // right, leading the eye to the copy and the button beside it.
-      gsap.set(photo, { clipPath: "inset(0% 100% 0% 0%)" });
+      // right, leading the eye to the copy and the button beside it. Built from
+      // transforms only (no clip-path repaint): the frame starts one width to the
+      // left and slides in while the image counter-slides, so it never moves.
+      gsap.set(photo, { xPercent: -100 });
+      gsap.set(photoInner, { xPercent: 100 });
       // Each part waits for its own place on screen (start = "element edge,
       // viewport height from the top"): the copy and button sit at the foot of
       // the section, so they start later than the title and the photograph.
-      gsap.to(photo, {
-        clipPath: "inset(0% 0% 0% 0%)", duration: 1.2, ease: "power3.inOut",
-        scrollTrigger: { trigger: photo, start: "top 75%", once: true },
-        onComplete: () => { gsap.set(photo, { clearProps: "clipPath" }); },
-      });
+      gsap.timeline({
+        defaults: { duration: 1.2, ease: "power3.inOut" },
+        scrollTrigger: { trigger: photoInner, start: "top 75%", once: true },
+        onComplete: () => { gsap.set([photo, photoInner], { clearProps: "transform,willChange" }); },
+      })
+        .set([photo, photoInner], { willChange: "transform" })
+        .to(photo, { xPercent: 0 }, 0)
+        .to(photoInner, { xPercent: 0 }, 0);
       let played = false;
       const split = SplitText.create([title, copy], {
         type: "lines,words", mask: "lines", autoSplit: true, deepSlice: true, aria: "none",
@@ -64,7 +71,7 @@ export function useHospitalityEntrance() {
           ScrollTrigger.create({ trigger: copy, start: "top 90%", once: true, onEnter: () => copyReveal.play() });
         },
       });
-      return () => { split.revert(); gsap.set(action, { clearProps: "transform,opacity,visibility" }); gsap.set(photo, { clearProps: "clipPath" }); };
+      return () => { split.revert(); gsap.set(action, { clearProps: "transform,opacity,visibility" }); gsap.set([photo, photoInner], { clearProps: "transform,willChange" }); };
     });
     return () => media.revert();
   }, { scope: sectionRef });
