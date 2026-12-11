@@ -78,10 +78,14 @@
     scroll-padding-inline: var(--layout-margin);
     scroll-snap-type: x mandatory;
     overscroll-behavior-x: contain;
+    /* Swipe only: no scrollbar under the strip. */
+    scrollbar-width: none;
   }
+  .collection.row::-webkit-scrollbar { display: none; }
   .collection.row > li { flex: 0 0 min(320px, 78vw); scroll-snap-align: start; }
   .rowTop { flex-direction: column; align-items: center; }
-  .section.rowSection { padding-block: 32px; }
+  /* 96px from the hero, like every homepage section; 32px before the film. */
+  .section.rowSection { padding-block: 96px 32px; }
   .row .copy h3 { font-size: 24px; }
   .row .artwork { aspect-ratio: 1.15; }
   .row .botanical { padding: 48px 18% 4px; }
@@ -97,6 +101,9 @@
   .botanical { padding: 56px 24% 16px; }
 }
 @media (max-width: 767px) {
+  /* Full-width introduction at 16px: two lines on a phone instead of three. */
+  .rowSection .header { width: 100%; }
+  .rowSection .header > p:last-child { font-size: 16px; line-height: 1.5; }
   .statement { font-size: 28px; line-height: 1.2; text-indent: 16%; }
   .header { text-align: center; }
   .navigation { display: none; }

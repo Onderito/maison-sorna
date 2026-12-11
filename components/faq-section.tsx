@@ -36,7 +36,7 @@ export default function FaqSection() {
       <header className={styles.header}>
         <h2 data-faq-title id="faq-title" className={styles.title}>SÖRNA vous répond</h2>
         <p data-faq-introduction className={styles.introduction}>
-          Origine, préparation, conservation.<br className={styles.lineBreak} /> L’essentiel pour choisir, servir et garder nos thés.
+          Origine, préparation, conservation.{" "}<span className={styles.secondLine}>L’essentiel pour choisir, servir et garder nos thés.</span>
         </p>
       </header>
       <div className={styles.content}>

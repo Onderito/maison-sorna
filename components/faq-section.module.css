@@ -37,6 +37,13 @@
 }
 
 /* One centred column of questions; no photograph. */
+/* The second sentence starts a new line from 768px. A block span, not a <br>:
+   the line split of the entrance would keep a hidden <br> and show three
+   lines on mobile before settling on two. */
+@media (min-width: 768px) {
+  .secondLine { display: block; }
+}
+
 .content {
   width: 100%;
   max-width: 760px;
@@ -210,7 +217,6 @@
   .section { padding: 96px var(--layout-margin); }
   .title { line-height: 1.1; text-wrap: balance; }
   .introduction { max-width: 360px; margin: 24px auto 0; font-family: var(--font-manrope), Arial, sans-serif; font-size: 16px; line-height: 1.5; }
-  .lineBreak { display: none; }
   .responses { gap: 16px; padding-bottom: 0; }
   .contact { margin-top: 48px; } /* + 16px gap = 64px */
   .item { padding: 16px 18px; }
