@@ -109,7 +109,6 @@ export default async function TeaCollection({ variant = "page" }: { variant?: "p
               <span>{product?.title ?? edition.title}</span>
               <span className={styles.navFamily}>{(product ? getTeaCardEntry(product)?.teaType : null) || edition.family}</span>
             </span>
-            <span className={styles.navArrow} aria-hidden="true">→</span>
           </a>
         ))}
       </nav>

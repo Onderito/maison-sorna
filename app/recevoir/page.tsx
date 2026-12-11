@@ -21,8 +21,8 @@ export default function RecevoirPage() {
       <section id="degustation" className={styles.tasting} aria-labelledby="tasting-title">
         <p className={styles.eyebrow} data-reception-detail>Une rencontre, cinq crus</p><h2 id="tasting-title" data-reception-text>Goûtons <em>ensemble.</em></h2>
         <p data-reception-text>Nous venons à vous, avec les cinq crus et tout le nécessaire. Quarante-cinq minutes, sans engagement : on goûte ensemble, et vous jugez par vous-même de ce qui fonctionne avec vos assiettes, votre service, vos hôtes.</p>
-        <div className={styles.buttons} data-reception-detail><a href="#demande" className={styles.button}>Demander une dégustation <span aria-hidden="true">→</span></a><a href="#demande" className={styles.secondaryButton}>Recevoir le book <span aria-hidden="true">→</span></a></div>
-        <p className={styles.tastingNote} data-reception-detail>Notre book professionnel vous est envoyé dès votre demande.<br />Les prix professionnels sont communiqués après le rendez-vous.</p>
+        <div className={styles.buttons} data-reception-detail><a href="#demande" className={styles.button}>Demander une dégustation</a><a href="#demande" className={styles.secondaryButton}>Recevoir le book</a></div>
+        <p className={styles.tastingNote} data-reception-detail>Notre book professionnel vous est envoyé dès votre demande, et les prix professionnels vous sont communiqués après le rendez-vous.</p>
       </section>
 
       <section id="demande" className={styles.request} aria-labelledby="request-title">

@@ -42,10 +42,11 @@
 .tasting h2 { font-size: var(--recevoir-editorial-title); line-height: 1; margin: 32px 0; text-wrap: balance; }
 .tasting > p:not(.eyebrow) { max-width: 660px; margin-inline: auto; font-size: 18px; line-height: 1.8; }
 .buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 16px; margin: 40px 0 24px; }
-.button, .secondaryButton { display: inline-flex; justify-content: space-between; align-items: center; gap: 32px; min-height: 52px; padding: 16px 24px; font: inherit; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; border: 1px solid var(--foreground); }
+.button, .secondaryButton { display: inline-flex; justify-content: center; align-items: center; gap: 32px; min-height: 52px; padding: 16px 24px; font: inherit; font-size: 16px; letter-spacing: normal; text-transform: uppercase; cursor: pointer; border: 1px solid var(--foreground); }
 .button { background: var(--sage); border-color: var(--sage); color: var(--text-on-dark); text-transform: none; }
 .secondaryButton { color: var(--text-brown); text-transform: none; }
-.tasting > .tastingNote { font-size: 14px !important; }
+/* One short paragraph under the buttons: narrow measure, balanced lines. */
+.tasting > .tastingNote { max-width: 420px; margin-top: 24px; font-size: 14px !important; line-height: 1.6; text-wrap: balance; }
 .request { position: relative; isolation: isolate; display: grid; align-items: center; min-height: max(640px, calc(100svh - 104px)); padding: 32px max(32px, 6vw); }
 .requestImage { z-index: -2; object-fit: cover; object-position: 36% center; }
 .request::before { position: absolute; z-index: -1; inset: 0; content: ""; pointer-events: none; background: linear-gradient(90deg, rgb(19 25 19 / 62%), rgb(19 25 19 / 42%) 44%, rgb(19 25 19 / 12%) 72%, transparent); }

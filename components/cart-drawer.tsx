@@ -93,7 +93,7 @@ export default function CartDrawer({ cart, isOpen, loading, error, addedVariant,
         {error && <div className={styles.notice} role="alert"><p>{error}</p><button type="button" onClick={() => { void refreshCart(); }} disabled={loading}>Réessayer</button><Link href="/panier" onClick={close}>Voir la page panier</Link></div>}
         {feedback && <p className={styles.notice} role={feedback.status === "error" ? "alert" : "status"}>{feedback.message}</p>}
         {loading && !cart ? <p className={styles.loading} role="status">Chargement de votre sélection…</p> : count === 0 && !error ?
-          <div className={styles.empty}><p>Votre prochaine<br />infusion commence ici.</p><button type="button" onClick={close}>Poursuivre la découverte <span aria-hidden="true">→</span></button></div> :
+          <div className={styles.empty}><p>Votre prochaine<br />infusion commence ici.</p><button type="button" onClick={close}>Poursuivre la découverte</button></div> :
           <ul className={styles.lines} data-loading={busy}>
             {cart?.lines.map((line) => {
               const variant = line.merchandise;
@@ -126,7 +126,7 @@ export default function CartDrawer({ cart, isOpen, loading, error, addedVariant,
         {overLimit && <p className={styles.unavailable}>Réduisez les quantités à deux sachets par produit pour continuer.</p>}
         {unavailable && <p className={styles.unavailable}>Retirez les articles indisponibles pour continuer.</p>}
         <a href="/api/checkout" className={styles.checkout} aria-disabled={busy || unavailable || overLimit || !!error} tabIndex={busy || unavailable || overLimit || !!error ? -1 : undefined}
-          onClick={(event) => { if (busy || unavailable || overLimit || error) event.preventDefault(); }}>Passer au paiement <span aria-hidden="true">→</span></a>
+          onClick={(event) => { if (busy || unavailable || overLimit || error) event.preventDefault(); }}>Passer au paiement</a>
         <button type="button" className={styles.continue} onClick={close}>Poursuivre la découverte</button>
       </footer>}
     </section>

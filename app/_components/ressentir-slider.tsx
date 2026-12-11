@@ -74,7 +74,7 @@ export function RessentirSlider({
             className="object-cover transition-transform duration-500 [transition-timing-function:cubic-bezier(0.2,0,0,1)] group-hover:scale-[1.04] group-active:scale-[0.96]"
           />
           <span className="absolute inset-0 flex items-center justify-center font-sans text-base font-light whitespace-nowrap text-text-on-dark md:text-xl">
-            Découvrir →
+            Découvrir
           </span>
         </a>
       </div> */}

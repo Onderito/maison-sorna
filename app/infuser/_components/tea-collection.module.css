@@ -8,14 +8,12 @@
 .header > p:last-child { margin-top: 24px; font-size: 18px; line-height: 1.5; text-wrap: pretty; }
 .navigation { display: flex; flex-direction: column; max-width: 446px; gap: 0; margin-top: 32px; }
 .navigation a[hidden], .collection > li[hidden] { display: none; }
-.navigation a { display: grid; grid-template-columns: 24px minmax(0, 1fr) 20px; align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; color: var(--text-brown); font-size: 18px; text-decoration: none; transition: color 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color 200ms ease; }
+.navigation a { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 64px; padding: 10px 16px; color: var(--text-brown); font-size: 18px; text-decoration: none; transition: color 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)), background-color 200ms ease; }
 .navigation a[aria-current] { color: var(--text-brown); background: rgb(64 32 12 / 5%); }
 .navigation a[aria-current] .navCopy > span:first-child { font-weight: 500; }
 .navNumber { font-family: var(--font-cormorant-garamond), Georgia, serif; font-size: 24px; }
 .navCopy { display: flex; flex-direction: column; gap: 3px; }
 .navFamily { font-size: 13px; font-weight: 400; color: var(--text-brown); }
-.navArrow { opacity: 0; transform: translateX(-4px); transition: opacity 200ms ease, transform 200ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
-.navigation a[aria-current] .navArrow { opacity: 1; transform: translateX(0); }
 .navigation a:focus-visible, .card:focus-visible { outline: 2px solid var(--text-on-light); outline-offset: 6px; }
 .collection { display: flex; flex-direction: column; gap: 60px; list-style: none; margin: 0; padding: 0; min-width: 0; }
 .collection > li { min-width: 0; scroll-margin-top: 0; }
@@ -122,6 +120,5 @@
   .discover { font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .navigation a, .navArrow { transition: none; }
-  .navArrow { transform: none; }
+  .navigation a { transition: none; }
 }

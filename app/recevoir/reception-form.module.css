@@ -29,7 +29,7 @@
 .footer { display: flex; flex: none; flex-direction: column; justify-content: flex-end; gap: 12px; min-height: 80px; margin-top: auto; }
 .actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .back { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; font-size: 13px; cursor: pointer; }
-.continue { display: inline-flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 28px; padding: 12px 20px; background: var(--button); color: var(--text-on-dark); font-size: 13px; line-height: 1.5; cursor: pointer; transition: opacity 160ms ease, transform 100ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
+.continue { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 28px; padding: 12px 20px; background: var(--button); color: var(--text-on-dark); font-size: 16px; line-height: 1.5; cursor: pointer; transition: opacity 160ms ease, transform 100ms var(--ease-out, cubic-bezier(0.23, 1, 0.32, 1)); }
 .continue:active { transform: scale(.96); }
 .textButton { display: inline-flex; min-height: 44px; align-items: center; font-size: 12px; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .hint:has(.textButton) { display: flex; align-items: center; gap: 8px; margin-block: 4px 12px; }

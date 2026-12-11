@@ -28,6 +28,9 @@ const titles: Record<Step, string> = {
   review: "Votre demande.",
 };
 
+// Steps are numbered like the Le geste stages: I. Votre lieu, II. Votre envie…
+const romanNumerals = ["I", "II", "III", "IV", "V"];
+
 export default function ReceptionForm({ introduction }: { introduction: ReactNode }) {
   const [step, setStep] = useState<Step>("type");
   const [answers, setAnswers] = useState<Answers>({ type: "", establishment: "", city: "", interests: [], name: "", email: "", phone: "", message: "" });
@@ -115,7 +118,7 @@ export default function ReceptionForm({ introduction }: { introduction: ReactNod
         {introduction}
         <ol className={styles.progress} aria-label="Les étapes de votre demande" data-reception-detail>
           {stages.map((label, index) => <li key={label} data-active={index === stage} data-complete={index < stage} aria-current={index === stage ? "step" : undefined}>
-            <span className={styles.stageNumber}>0{index + 1}</span><span>{label}</span>
+            <span className={styles.stageNumber}>{romanNumerals[index]}</span><span>{label}</span>
           </li>)}
         </ol>
         <a className={styles.email} href="mailto:contact@sorna.fr">Vous préférez nous écrire ?</a>
@@ -124,7 +127,7 @@ export default function ReceptionForm({ introduction }: { introduction: ReactNod
       onKeyDownCapture={() => { keyboardRef.current = true; }}
       onPointerDownCapture={() => { keyboardRef.current = false; }}>
       <div key={step} className={styles.step} data-instant={instant}>
-        <p className={styles.stepLabel}>{step === "review" || step === "details" ? "Un dernier regard" : `0${stage + 1} — ${stages[stage]}`}</p>
+        <p className={styles.stepLabel}>{step === "review" || step === "details" ? "Un dernier regard" : `${romanNumerals[stage]}. ${stages[stage]}`}</p>
         <h3 ref={questionRef} tabIndex={-1} className={styles.question}>{titles[step]}</h3>
 
         {step === "type" && <>
@@ -132,7 +135,7 @@ export default function ReceptionForm({ introduction }: { introduction: ReactNod
           <div className={styles.choices} role="group" aria-label="Type d’établissement">
             {establishmentTypes.map(type => <button key={type} type="button" className={styles.choice} aria-pressed={answers.type === type}
               onClick={() => { update("type", type); moveTo("establishment"); }}>
-              {type}<span aria-hidden="true">→</span>
+              {type}
             </button>)}
           </div>
         </>}
@@ -189,9 +192,9 @@ export default function ReceptionForm({ introduction }: { introduction: ReactNod
 
       <div className={styles.footer}>
       {step !== "type" && <div className={styles.actions}>
-        <button type="button" className={styles.back} onClick={goBack}><span aria-hidden="true">←</span> {editing ? "Annuler" : "Retour"}</button>
-        {step === "review" ? <a href={emailHref} className={styles.continue} onClick={() => setPrepared(true)}>Envoyer ma demande <span aria-hidden="true">→</span></a> :
-          <button type="submit" className={styles.continue}>{editing ? "Enregistrer" : step === "contact" ? "Voir ma demande" : "Continuer"}<span aria-hidden="true">→</span></button>}
+        <button type="button" className={styles.back} onClick={goBack}>{editing ? "Annuler" : "Retour"}</button>
+        {step === "review" ? <a href={emailHref} className={styles.continue} onClick={() => setPrepared(true)}>Envoyer ma demande</a> :
+          <button type="submit" className={styles.continue}>{editing ? "Enregistrer" : step === "contact" ? "Voir ma demande" : "Continuer"}</button>}
       </div>}
 
       {step === "review" && <p className={styles.delivery} role={prepared ? "status" : undefined}>{prepared ? "Votre demande est prête dans votre messagerie. Il vous reste à l’envoyer." : "Votre messagerie s’ouvrira avec votre demande prête à envoyer."}</p>}
